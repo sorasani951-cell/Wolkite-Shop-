@@ -913,187 +913,349 @@
     }
 
     /* =========================================
-       3D INTRO OVERLAY (WOLKITE DIGITAL HUB)
+       MODERN MINIMALIST INTRO (WOLKITE DIGITAL HUB)
        ========================================= */
     body.intro-active {
       overflow: hidden !important;
       touch-action: none;
     }
     #introOverlay {
-      --forest: #002b20;
-      --green: #00c897;
-      --mint: #6fffd2;
-      --cream: #f8f7f2;
       position: fixed;
       inset: 0;
       z-index: 1000000;
-      background: var(--forest);
-      color: #ffffff;
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at 50% 28%, #0A4D3C 0%, #063B2E 42%, #031B15 100%);
+      color: #F8FAFC;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 22px;
+      padding-top: calc(28px + env(safe-area-inset-top, 0px));
+      padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
       overflow: hidden;
       opacity: 1;
-      transition: opacity 0.55s ease;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
     #introOverlay.intro-hidden {
       opacity: 0;
+      transform: scale(1.03);
       pointer-events: none;
     }
-    #introStage {
+    /* Subtle architectural dot grid */
+    #introOverlay::before {
+      content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at 50% 45%, #07543f 0%, #002b20 48%, #00170f 100%);
-    }
-    #introStage canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-    #introOverlay .intro-vignette {
-      position: absolute;
-      inset: 0;
+      background-image: radial-gradient(rgba(0, 200, 151, 0.16) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: radial-gradient(circle at 50% 45%, rgba(0,0,0,0.85) 0%, transparent 72%);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, rgba(0,0,0,0.85) 0%, transparent 72%);
       pointer-events: none;
-      background: radial-gradient(ellipse at center, transparent 42%, rgba(0, 10, 7, 0.58) 100%);
     }
-    #introOverlay .intro-copy {
+    /* Soft ambient emerald aura */
+    .intro-aura {
       position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 200, 151, 0.28) 0%, rgba(0, 200, 151, 0.06) 48%, transparent 72%);
+      filter: blur(24px);
+      top: 50%;
       left: 50%;
-      bottom: calc(9% + env(safe-area-inset-bottom, 0px));
-      transform: translateX(-50%);
-      width: min(92%, 680px);
-      text-align: center;
-      opacity: 0;
-      animation: introCopyIn 0.8s ease 4.5s forwards;
+      transform: translate(-50%, -62%) scale(0.85);
+      animation: introAuraPulse 4.5s ease-in-out infinite alternate;
       pointer-events: none;
-      text-shadow: 0 2px 20px #001b12;
-      z-index: 2;
     }
-    #introOverlay .intro-copy h1 {
-      font-size: clamp(22px, 5.2vw, 42px);
-      letter-spacing: 0.13em;
-      margin: 0 0 9px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-    #introOverlay .intro-copy p {
-      margin: 0;
-      color: #b9f5df;
-      letter-spacing: 0.24em;
-      font-size: clamp(10px, 2.2vw, 14px);
-      font-weight: 650;
-    }
-    #introOverlay .intro-skip {
+    .intro-skip {
       position: absolute;
-      right: 18px;
       top: calc(16px + env(safe-area-inset-top, 0px));
-      z-index: 4;
-      border: 1px solid rgba(255, 255, 255, 0.32);
+      right: 18px;
+      z-index: 5;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: rgba(248, 250, 252, 0.85);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+    .intro-skip:active {
+      transform: scale(0.95);
+      background: rgba(0, 200, 151, 0.22);
+    }
+    .intro-center {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+      max-width: 360px;
+    }
+    .intro-emblem-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: scale(0.84);
+      animation: introEmblemIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+    }
+    .intro-emblem-ring {
+      position: absolute;
+      inset: 0;
       border-radius: 30px;
-      background: rgba(0, 20, 14, 0.42);
-      color: #ffffff;
-      padding: 9px 16px;
-      font-size: 12px;
+      background: linear-gradient(145deg, rgba(0, 200, 151, 0.20), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(0, 200, 151, 0.36);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .intro-emblem-svg {
+      position: relative;
+      z-index: 2;
+      width: 66px;
+      height: 66px;
+    }
+    .intro-draw-path {
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      animation: introStrokeDraw 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+    }
+    .intro-draw-dot {
+      opacity: 0;
+      transform-origin: center;
+      animation: introDotPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 1.0s forwards;
+    }
+    .intro-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(0, 200, 151, 0.12);
+      border: 1px solid rgba(0, 200, 151, 0.28);
+      color: #6EE7B7;
+      font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.08em;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-    #introOverlay .intro-skip:active {
-      transform: scale(0.95);
-      background: rgba(0, 200, 151, 0.28);
-    }
-    #introDone {
-      position: absolute;
-      inset: 0;
-      z-index: 5;
-      display: grid;
-      place-items: center;
-      background: rgba(0, 22, 15, 0.92);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      text-transform: uppercase;
+      margin-bottom: 12px;
       opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.55s ease;
+      transform: translateY(10px);
+      animation: introRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards;
     }
-    #introDone.show {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    #introOverlay .intro-done-inner {
-      text-align: center;
-      width: min(88%, 420px);
-      padding: 20px;
-    }
-    #introOverlay .intro-done-inner img {
-      width: min(64vw, 240px);
-      height: min(64vw, 240px);
-      object-fit: cover;
+    .intro-kicker-dot {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      box-shadow: 0 0 70px rgba(0, 200, 151, 0.26);
-      border: 2px solid rgba(111, 255, 210, 0.35);
-      background: #002b20;
+      background: #00C897;
+      box-shadow: 0 0 8px #00C897;
     }
-    #introOverlay .intro-done-title {
-      margin: 16px 0 4px;
-      font-size: clamp(19px, 4.8vw, 26px);
+    .intro-title {
+      font-size: clamp(1.65rem, 6.8vw, 2.15rem);
       font-weight: 800;
-      letter-spacing: 0.1em;
-      color: #ffffff;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: introRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.92s forwards;
     }
-    #introOverlay .intro-done-sub {
-      margin: 0 0 18px;
-      font-size: 11px;
-      letter-spacing: 0.22em;
-      color: #b9f5df;
-      font-weight: 600;
+    .intro-title span {
+      background: linear-gradient(135deg, #FFFFFF 20%, #6EE7B7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
-    #introOverlay .intro-done-inner button {
-      border: 0;
-      border-radius: 30px;
-      padding: 13px 34px;
-      background: linear-gradient(135deg, #00c897, #34d399);
-      color: #00251b;
-      font-size: 13px;
+    .intro-sub {
+      font-size: 0.84rem;
+      color: rgba(203, 213, 225, 0.82);
+      line-height: 1.5;
+      max-width: 290px;
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: introRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 1.08s forwards;
+    }
+    .intro-pillars {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      margin-bottom: 26px;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: introRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 1.3s forwards;
+    }
+    .intro-pillar {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 10px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #E2E8F0;
+    }
+    .intro-pillar svg {
+      width: 16px;
+      height: 16px;
+      stroke: #00C897;
+      fill: none;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .intro-cta {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #00C897 0%, #10B981 100%);
+      color: #03221A;
+      font-size: 0.92rem;
       font-weight: 800;
-      letter-spacing: 0.09em;
+      letter-spacing: -0.01em;
       cursor: pointer;
-      box-shadow: 0 10px 26px rgba(0, 200, 151, 0.35);
-      transition: transform 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 12px 28px rgba(0, 200, 151, 0.30);
+      opacity: 0;
+      transform: translateY(14px);
+      animation: introRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 1.55s forwards;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    #introOverlay .intro-done-inner button:active {
-      transform: scale(0.96);
+    .intro-cta:active {
+      transform: scale(0.97);
+      box-shadow: 0 6px 16px rgba(0, 200, 151, 0.25);
     }
-    @keyframes introCopyIn {
-      to { opacity: 1; }
+    .intro-progress-track {
+      position: absolute;
+      bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      z-index: 3;
+    }
+    .intro-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #00C897, #6EE7B7);
+      transform-origin: left center;
+      transform: scaleX(0);
+      animation: introProgressRun 4.2s linear 0.15s forwards;
+    }
+    @keyframes introAuraPulse {
+      from { transform: translate(-50%, -62%) scale(0.86); opacity: 0.85; }
+      to   { transform: translate(-50%, -62%) scale(1.08); opacity: 1; }
+    }
+    @keyframes introEmblemIn {
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes introStrokeDraw {
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes introDotPop {
+      0%   { opacity: 0; transform: scale(0.2); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes introRise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes introProgressRun {
+      to { transform: scaleX(1); }
     }
     @media (prefers-reduced-motion: reduce) {
-      #introOverlay .intro-copy { animation: none; opacity: 1; }
+      .intro-emblem-wrap, .intro-kicker, .intro-title, .intro-sub, .intro-pillars, .intro-cta, .intro-draw-dot {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .intro-draw-path { animation: none !important; stroke-dashoffset: 0 !important; }
     }
   </style>
 </head>
 <body>
   <!-- =========================================================
-       3D INTRO SPLASH SCREEN (WOLKITE DIGITAL HUB)
+       MODERN MINIMALIST INTRO SPLASH (WOLKITE DIGITAL HUB)
        ========================================================= -->
-  <div id="introOverlay" style="display:none;" aria-label="Wolkite Digital Hub Intro">
-    <div id="introStage"></div>
-    <div class="intro-vignette"></div>
-    <div class="intro-copy">
-      <h1>WOLKITE DIGITAL HUB</h1>
-      <p>LEARN&nbsp; • &nbsp;TRADE&nbsp; • &nbsp;CONNECT</p>
-    </div>
-    <button type="button" class="intro-skip" id="introSkipBtn">SKIP INTRO</button>
-    <div id="introDone">
-      <div class="intro-done-inner">
-        <img id="introDoneLogo" src="assets/wolkite-digital-hub.png" alt="Wolkite Digital Hub logo" onerror="this.onerror=null; this.src=&quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='45%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%2307543f'/%3E%3Cstop offset='100%25' stop-color='%23002b20'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='150' cy='150' r='146' fill='url(%23g)' stroke='%2300c897' stroke-width='6'/%3E%3Ccircle cx='150' cy='150' r='128' fill='none' stroke='%236fffd2' stroke-width='1.5' stroke-opacity='0.5'/%3E%3Ctext x='150' y='152' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-size='58' font-weight='900' letter-spacing='4'%3EWDH%3C/text%3E%3Ctext x='150' y='190' text-anchor='middle' fill='%236fffd2' font-family='Arial,sans-serif' font-size='13' font-weight='700' letter-spacing='3'%3EWOLKITE HUB%3C/text%3E%3C/svg%3E&quot;;">
-        <div class="intro-done-title">WOLKITE DIGITAL HUB</div>
-        <div class="intro-done-sub">LEARN • TRADE • CONNECT</div>
-        <button type="button" id="introEnterBtn">GET STARTED</button>
+  <div id="introOverlay" aria-label="Wolkite Digital Hub Intro">
+    <div class="intro-aura"></div>
+    <button type="button" class="intro-skip" id="introSkipBtn">Skip</button>
+
+    <div class="intro-center">
+      <!-- Minimalist Geometric Brand Emblem (No text abbreviation) -->
+      <div class="intro-emblem-wrap">
+        <div class="intro-emblem-ring"></div>
+        <svg class="intro-emblem-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="hubBrandGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#6EE7B7"/>
+              <stop offset="55%" stop-color="#00C897"/>
+              <stop offset="100%" stop-color="#10B981"/>
+            </linearGradient>
+          </defs>
+          <!-- Outer precision hexagon frame -->
+          <path class="intro-draw-path" d="M32 6L54 19V45L32 58L10 45V19L32 6Z" stroke="url(#hubBrandGrad)" stroke-width="2.6" stroke-linejoin="round"/>
+          <!-- Inner minimalist geometric pulse / hub geometry -->
+          <path class="intro-draw-path" d="M18 24L25 40L32 26L39 40L46 24" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Glowing central digital node -->
+          <circle class="intro-draw-dot" cx="32" cy="17" r="3.2" fill="#00C897"/>
+        </svg>
       </div>
+
+      <div class="intro-kicker">
+        <span class="intro-kicker-dot"></span>
+        <span>Wolkite University Ecosystem</span>
+      </div>
+
+      <h1 class="intro-title"><span>Wolkite Digital Hub</span></h1>
+      <p class="intro-sub">One modern space for campus commerce, smart exam prep, and student growth.</p>
+
+      <div class="intro-pillars">
+        <div class="intro-pillar">
+          <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>Wolkite Shop</span>
+        </div>
+        <div class="intro-pillar">
+          <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>BIKAT Edu</span>
+        </div>
+      </div>
+
+      <button type="button" class="intro-cta" id="introEnterBtn">
+        <span>Get Started</span>
+        <span aria-hidden="true">➔</span>
+      </button>
+    </div>
+
+    <div class="intro-progress-track" aria-hidden="true">
+      <div class="intro-progress-fill"></div>
     </div>
   </div>
-
 
   <!-- =========================================================
        HUB / WELCOME MODE SELECTOR (Shop vs Education)
@@ -6241,7 +6403,7 @@
       } catch(e) {}
     }
 
-    window.onWdhIntroDismissed = function() {
+    window.onHubIntroDismissed = function() {
       maybeShowFirstTimeGuide();
       requestAnimationFrame(() => {
         updateNavIndicator('navBarShop');
@@ -6262,321 +6424,59 @@
   </script>
 
   <!-- =========================================================
-       3D INTRO ENGINE (FIXED ANIMATION, FALLBACKS & CLEANUP)
+       MODERN INTRO CONTROLLER (ZERO-DEPENDENCY, INSTANT 60FPS)
        ========================================================= -->
-  <script type="module">
-    const overlay = document.getElementById('introOverlay');
-    const stageHost = document.getElementById('introStage');
-    const doneEl = document.getElementById('introDone');
-    const skipBtn = document.getElementById('introSkipBtn');
-    const enterBtn = document.getElementById('introEnterBtn');
+  <script>
+    (function () {
+      const overlay = document.getElementById('introOverlay');
+      const skipBtn = document.getElementById('introSkipBtn');
+      const enterBtn = document.getElementById('introEnterBtn');
+      if (!overlay) return;
 
-    // Skip intro automatically on deep links (product, referral, chapter, or edu)
-    const qs = new URLSearchParams(window.location.search);
-    const hashQs = new URLSearchParams(window.location.hash.replace(/^#/, ''));
-    const deepParam =
-      window.Telegram?.WebApp?.initDataUnsafe?.start_param ||
-      qs.get('tgWebAppStartParam') ||
-      qs.get('startapp') ||
-      hashQs.get('tgWebAppStartParam') ||
-      '';
-    const isDeepLink = Boolean(
-      deepParam && (deepParam.startsWith('p_') || deepParam.startsWith('ref_') || deepParam.startsWith('ch_') || deepParam === 'edu')
-    );
+      // Skip intro automatically on deep links (product, referral, chapter, or edu)
+      const qs = new URLSearchParams(window.location.search);
+      const hashQs = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+      const deepParam =
+        window.Telegram?.WebApp?.initDataUnsafe?.start_param ||
+        qs.get('tgWebAppStartParam') ||
+        qs.get('startapp') ||
+        hashQs.get('tgWebAppStartParam') ||
+        '';
+      const isDeepLink = Boolean(
+        deepParam && (deepParam.startsWith('p_') || deepParam.startsWith('ref_') || deepParam.startsWith('ch_') || deepParam === 'edu')
+      );
 
-    if (!isDeepLink && overlay && stageHost) {
-      overlay.style.display = 'block';
+      if (isDeepLink) return;
+
+      overlay.style.display = 'flex';
       document.body.classList.add('intro-active');
 
-      let rafId = null;
-      let renderer = null;
-      let resizeHandler = null;
-      let finished = false;
       let closed = false;
+      let autoTimer = null;
 
-      const showDoneCard = () => {
-        if (finished || closed) return;
-        finished = true;
-        if (doneEl) doneEl.classList.add('show');
-      };
-
-      const closeIntro = () => {
+      function closeIntro() {
         if (closed) return;
         closed = true;
-        finished = true;
-        if (rafId !== null) cancelAnimationFrame(rafId);
-        if (resizeHandler) window.removeEventListener('resize', resizeHandler);
-        if (renderer) {
-          try {
-            renderer.dispose();
-            if (renderer.domElement && renderer.domElement.parentNode) {
-              renderer.domElement.parentNode.removeChild(renderer.domElement);
-            }
-          } catch (e) {}
-          renderer = null;
+        if (autoTimer) {
+          clearTimeout(autoTimer);
+          autoTimer = null;
         }
         document.body.classList.remove('intro-active');
         overlay.classList.add('intro-hidden');
         setTimeout(() => {
           overlay.style.display = 'none';
-          if (typeof window.onWdhIntroDismissed === 'function') {
-            window.onWdhIntroDismissed();
+          if (typeof window.onHubIntroDismissed === 'function') {
+            window.onHubIntroDismissed();
           }
         }, 560);
-      };
+      }
 
-      // SKIP INTRO immediately enters the Hub; GET STARTED enters after the 3D finale
       if (skipBtn) skipBtn.addEventListener('click', closeIntro);
       if (enterBtn) enterBtn.addEventListener('click', closeIntro);
 
-      // Helper: create a crisp Canvas fallback texture if local PNG asset is unavailable
-      function createFallbackBadgeTexture(THREE, title, subtitle, bg1, bg2, accent) {
-        const c = document.createElement('canvas');
-        c.width = 512;
-        c.height = 512;
-        const ctx = c.getContext('2d');
-        const cx = 256, cy = 256;
-        const grad = ctx.createRadialGradient(cx, cy - 30, 30, cx, cy, 240);
-        grad.addColorStop(0, bg1);
-        grad.addColorStop(1, bg2);
-        ctx.beginPath();
-        ctx.arc(cx, cy, 236, 0, Math.PI * 2);
-        ctx.fillStyle = grad;
-        ctx.fill();
-        ctx.lineWidth = 10;
-        ctx.strokeStyle = accent;
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(cx, cy, 206, 0, Math.PI * 2);
-        ctx.lineWidth = 2.5;
-        ctx.strokeStyle = 'rgba(255,255,255,0.35)';
-        ctx.stroke();
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '800 92px Inter, Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(title, cx, cy - 12);
-
-        ctx.fillStyle = accent;
-        ctx.font = '700 26px Inter, Arial, sans-serif';
-        ctx.fillText(subtitle, cx, cy + 68);
-
-        const tex = new THREE.CanvasTexture(c);
-        tex.colorSpace = THREE.SRGBColorSpace;
-        return tex;
-      }
-
-      // Safely load Three.js with offline/slow-network fallback
-      const loadThreeWithTimeout = () =>
-        Promise.race([
-          import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'),
-          new Promise((_, reject) => setTimeout(() => reject(new Error('Three.js load timeout')), 4500))
-        ]);
-
-      loadThreeWithTimeout()
-        .then((THREE) => {
-          if (closed) return;
-
-          const scene = new THREE.Scene();
-          scene.fog = new THREE.FogExp2(0x002b20, 0.055);
-
-          const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 100);
-          camera.position.set(0, 0, 12);
-
-          renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
-          renderer.setSize(window.innerWidth, window.innerHeight);
-          renderer.outputColorSpace = THREE.SRGBColorSpace;
-          renderer.toneMapping = THREE.ACESFilmicToneMapping;
-          stageHost.appendChild(renderer.domElement);
-
-          scene.add(new THREE.AmbientLight(0xbaffdf, 1.2));
-          const keyLight = new THREE.PointLight(0x00ffc0, 32, 30);
-          keyLight.position.set(3, 4, 7);
-          scene.add(keyLight);
-
-          const rimLight = new THREE.PointLight(0x00a879, 25, 25);
-          rimLight.position.set(-5, -2, 4);
-          scene.add(rimLight);
-
-          const group = new THREE.Group();
-          scene.add(group);
-
-          const ringMat = new THREE.MeshStandardMaterial({
-            color: 0x00c897, metalness: 0.7, roughness: 0.22,
-            emissive: 0x003e2e, emissiveIntensity: 0.7
-          });
-          const ring = new THREE.Mesh(new THREE.TorusGeometry(3.05, 0.035, 12, 120), ringMat);
-          ring.rotation.x = 0.12;
-          group.add(ring);
-
-          const innerRing = new THREE.Mesh(
-            new THREE.TorusGeometry(2.78, 0.012, 8, 120),
-            new THREE.MeshBasicMaterial({ color: 0x8dffda, transparent: true, opacity: 0.5 })
-          );
-          innerRing.rotation.x = 0.12;
-          group.add(innerRing);
-
-          const floor = new THREE.Mesh(
-            new THREE.CircleGeometry(3.4, 80),
-            new THREE.MeshBasicMaterial({ color: 0x003d2c, transparent: true, opacity: 0.2 })
-          );
-          floor.position.z = -1.3;
-          group.add(floor);
-
-          // Floating particles
-          const count = 480;
-          const positions = new Float32Array(count * 3);
-          for (let i = 0; i < count; i++) {
-            const r = 2.8 + Math.random() * 5;
-            const angle = Math.random() * Math.PI * 2;
-            positions[i * 3] = Math.cos(angle) * r;
-            positions[i * 3 + 1] = Math.sin(angle) * r;
-            positions[i * 3 + 2] = (Math.random() - 0.5) * 7;
-          }
-          const geo = new THREE.BufferGeometry();
-          geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-          const stars = new THREE.Points(
-            geo,
-            new THREE.PointsMaterial({ color: 0x78ffd4, size: 0.025, transparent: true, opacity: 0.72 })
-          );
-          scene.add(stars);
-
-          const loader = new THREE.TextureLoader();
-          function logoPlane(path, w, h, fallbackArgs) {
-            const mat = new THREE.MeshBasicMaterial({
-              map: createFallbackBadgeTexture(THREE, ...fallbackArgs),
-              transparent: true,
-              opacity: 1,
-              side: THREE.DoubleSide
-            });
-            loader.load(
-              path,
-              (tex) => {
-                tex.colorSpace = THREE.SRGBColorSpace;
-                mat.map = tex;
-                mat.needsUpdate = true;
-              },
-              undefined,
-              () => {
-                // Keep crisp Canvas fallback texture on error
-              }
-            );
-            return new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
-          }
-
-          const hub = logoPlane('assets/wolkite-digital-hub.png', 4.6, 4.6, ['WDH', 'WOLKITE HUB', '#07543f', '#002b20', '#00c897']);
-          hub.position.set(0, 0, -0.2);
-          hub.scale.setScalar(0.001);
-          group.add(hub);
-
-          const bikat = logoPlane('assets/bikat.png', 2.45, 2.45, ['BIKAT', 'EDUCATION', '#312e81', '#1e1b4b', '#818cf8']);
-          bikat.position.set(-4.7, 0.25, 0.2);
-          bikat.scale.setScalar(0.001);
-          group.add(bikat);
-
-          // 3D shopping basket icon
-          const shop = new THREE.Group();
-          const whiteMat = new THREE.MeshStandardMaterial({
-            color: 0xf8f7f2, metalness: 0.35, roughness: 0.3,
-            emissive: 0x163b2d, emissiveIntensity: 0.35
-          });
-          function addBar(v1, v2, r = 0.045) {
-            const diff = new THREE.Vector3().subVectors(v2, v1);
-            const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, diff.length(), 12), whiteMat);
-            m.position.copy(v1).add(v2).multiplyScalar(0.5);
-            m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), diff.normalize());
-            shop.add(m);
-          }
-          addBar(new THREE.Vector3(-0.8, 0.5, 0), new THREE.Vector3(-0.45, -0.5, 0));
-          addBar(new THREE.Vector3(-0.45, -0.5, 0), new THREE.Vector3(0.85, -0.5, 0));
-          addBar(new THREE.Vector3(0.85, -0.5, 0), new THREE.Vector3(1.05, 0.42, 0));
-          addBar(new THREE.Vector3(-0.8, 0.5, 0), new THREE.Vector3(1.05, 0.42, 0));
-          for (let x = -0.35; x <= 0.65; x += 0.33) {
-            addBar(new THREE.Vector3(x, -0.42, 0.02), new THREE.Vector3(x + 0.06, 0.36, 0.02), 0.025);
-          }
-          for (let y = -0.1; y <= 0.25; y += 0.28) {
-            addBar(new THREE.Vector3(-0.63, y, 0.03), new THREE.Vector3(0.96, y - 0.02, 0.03), 0.025);
-          }
-          const wheelGeo = new THREE.TorusGeometry(0.13, 0.045, 8, 24);
-          for (const wx of [-0.25, 0.72]) {
-            const wheel = new THREE.Mesh(wheelGeo, whiteMat);
-            wheel.position.set(wx, -0.72, 0.05);
-            shop.add(wheel);
-          }
-          shop.position.set(4.7, -0.05, 0.3);
-          shop.scale.setScalar(0.001);
-          group.add(shop);
-
-          const startTime = performance.now();
-          const ease = (v) => {
-            const x = Math.max(0, Math.min(1, v));
-            return x * x * (3 - 2 * x);
-          };
-
-          const animate = (now) => {
-            if (closed || !renderer) return;
-            rafId = requestAnimationFrame(animate);
-
-            const t = (now - startTime) / 1000;
-            const bob = Math.sin(t * 1.6) * 0.08;
-
-            ring.rotation.z = t * 0.12;
-            innerRing.rotation.z = -t * 0.08;
-            stars.rotation.z = t * 0.012;
-            keyLight.intensity = 28 + Math.sin(t * 2) * 5;
-
-            // Fixed smooth multi-phase choreography:
-            // Phase 1 (a, b): BIKAT & Shop enter from left/right
-            // Phase 2 (d): Both converge into center and shrink as Hub logo emerges
-            const a = ease((t - 0.3) / 0.9);
-            const b = ease((t - 1.25) / 0.9);
-            const merge = ease((t - 3.35) / 1.0);
-            const hubReveal = ease((t - 3.85) / 1.15);
-
-            const bikatBaseX = -4.7 + a * 1.15;
-            const shopBaseX = 4.7 - b * 1.15;
-            const spread = 1 - merge;
-
-            bikat.position.x = bikatBaseX * spread;
-            bikat.position.y = (0.25 + bob) * spread;
-            bikat.rotation.y = (1 - a) * -0.8 + merge * 0.6;
-            bikat.scale.setScalar(Math.max(0.001, (0.001 + a * 0.75) * (1 - merge * 0.95)));
-            bikat.material.opacity = 1 - merge;
-
-            shop.position.x = shopBaseX * spread;
-            shop.position.y = (-0.05 - bob) * spread;
-            shop.rotation.y = (1 - b) * 0.8 - merge * 0.6;
-            shop.scale.setScalar(Math.max(0.001, (0.001 + b * 0.8) * (1 - merge * 0.95)));
-
-            hub.scale.setScalar(0.001 + hubReveal * 0.999);
-            hub.rotation.y = (1 - hubReveal) * 0.2;
-            hub.position.y = Math.sin(t * 1.2) * 0.04;
-
-            if (t > 5.9 && !finished) {
-              showDoneCard();
-            }
-            renderer.render(scene, camera);
-          };
-
-          rafId = requestAnimationFrame(animate);
-
-          resizeHandler = () => {
-            if (!renderer) return;
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
-          };
-          window.addEventListener('resize', resizeHandler);
-        })
-        .catch(() => {
-          // Offline / WebGL fallback: immediately show the clean brand finale card
-          showDoneCard();
-        });
-    }
+      // Smoothly auto-enter Hub after the progress line completes (~4.4s)
+      autoTimer = setTimeout(closeIntro, 4400);
+    })();
   </script>
 </body>
 </html>
