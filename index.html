@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Wolkite Digital Hub — Wolkite Shop & BIKAT Education</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <meta name="theme-color" content="#064E3B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -1196,6 +1202,97 @@
       }
       .intro-draw-path { animation: none !important; stroke-dashoffset: 0 !important; }
     }
+
+    /* =========================================
+       PWA OFFLINE BANNER, INSTALL BAR & RICH NOTE READER
+       ========================================= */
+    .offline-status-bar {
+      display: none; align-items: center; justify-content: center; gap: 8px;
+      padding: 7px 14px; font-size: 0.74rem; font-weight: 800; text-align: center;
+      background: linear-gradient(90deg, #B45309, #D97706); color: #FFFFFF;
+      position: sticky; top: 0; z-index: 150;
+    }
+    .offline-status-bar.is-online-sync {
+      background: linear-gradient(90deg, #059669, #10B981);
+    }
+    .pwa-install-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      background: linear-gradient(135deg, rgba(16,185,129,0.14), rgba(79,70,229,0.12));
+      border: 1px solid rgba(16,185,129,0.35); border-radius: 16px;
+      padding: 12px 14px; margin-bottom: 14px; text-align: left;
+    }
+    .subject-offline-card {
+      background: var(--card-bg); border: 1.5px solid rgba(16, 185, 129, 0.35);
+      border-radius: 16px; padding: 13px 14px; margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .edu-choice-card.n-choice { border-top: 4px solid var(--secondary); grid-column: span 2; }
+    .edu-choice-card.n-choice .edu-choice-icon { background: rgba(16, 185, 129, 0.14); }
+
+    /* Anti-Share Protected Short Note Reader */
+    .note-reader-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 18px 16px;
+      box-shadow: var(--shadow-sm); position: relative; overflow: hidden;
+      user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    }
+    .note-watermark {
+      position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      display: flex; flex-wrap: wrap; align-content: space-around; justify-content: space-around;
+      opacity: 0.045; font-size: 0.9rem; font-weight: 900; transform: rotate(-22deg);
+      color: var(--text);
+    }
+    .note-reader-body {
+      position: relative; z-index: 1; color: var(--text);
+      line-height: 1.72; word-break: break-word;
+    }
+    .note-reader-body h2.nr-h1 {
+      font-size: 1.16em; font-weight: 900; color: var(--edu-accent);
+      margin: 14px 0 6px; padding-bottom: 4px; border-bottom: 1.5px solid var(--border);
+    }
+    .note-reader-body h3.nr-h2 {
+      font-size: 1.02em; font-weight: 800; color: var(--primary);
+      margin: 12px 0 5px;
+    }
+    body[data-theme="dark"] .note-reader-body h3.nr-h2 { color: var(--secondary); }
+    .note-reader-body mark.nr-hl {
+      background: #FEF08A; color: #1E293B; padding: 1px 5px; border-radius: 5px; font-weight: 700;
+    }
+    body[data-theme="dark"] .note-reader-body mark.nr-hl {
+      background: rgba(250, 204, 21, 0.32); color: #FEF08A;
+    }
+    .note-reader-body blockquote.nr-quote {
+      border-left: 4px solid var(--edu-accent); background: var(--edu-bg);
+      padding: 10px 13px; border-radius: 0 12px 12px 0; margin: 10px 0;
+      font-style: italic; color: var(--text);
+    }
+    .note-reader-body .nr-callout {
+      border: 1.5px solid rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.10);
+      border-radius: 12px; padding: 10px 13px; margin: 10px 0; font-weight: 600;
+    }
+    .note-reader-body code.nr-term {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 1px 6px; border-radius: 6px; font-weight: 800; font-size: 0.92em; color: var(--edu-accent);
+    }
+    .note-reader-body ul.nr-list {
+      margin: 6px 0 10px 20px; padding: 0;
+    }
+    .note-reader-body ul.nr-list li { margin-bottom: 5px; }
+    .note-reader-body hr.nr-hr {
+      border: none; border-top: 1px dashed var(--border); margin: 14px 0;
+    }
+
+    /* Rich Note Editor Toolbar */
+    .note-toolbar {
+      display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px;
+      background: var(--surface); padding: 6px; border-radius: 12px; border: 1px solid var(--border);
+    }
+    .note-tool-btn {
+      border: 1px solid var(--border); background: var(--card-bg); color: var(--text);
+      padding: 5px 9px; border-radius: 8px; font-size: 0.74rem; font-weight: 800;
+      cursor: pointer; transition: transform 0.12s;
+    }
+    .note-tool-btn:active { transform: scale(0.94); }
   </style>
 </head>
 <body>
@@ -1295,9 +1392,25 @@
       </div>
     </div>
 
-    <div class="hub-footer">
-      You can switch between Shop and Education anytime from the top bar ✨
+    <div>
+      <div id="pwaInstallBanner" class="pwa-install-banner">
+        <div style="font-size:0.76rem; line-height:1.4;">
+          <strong style="color:var(--primary);">📲 Offline App Install (PWA)</strong><br>
+          <span style="color:var(--gray);">ስልክዎ ላይ Install አድርገው ያለ ኢንተርኔት ይጠቀሙ!</span>
+        </div>
+        <button type="button" class="btn-action btn-tg" style="width:auto; padding:8px 13px; font-size:0.75rem; flex-shrink:0;" onclick="triggerPwaInstall()">⬇️ Install</button>
+      </div>
+      <div class="hub-footer">
+        You can switch between Shop and Education anytime from the top bar ✨
+      </div>
     </div>
+  </div>
+
+  <!-- =========================================================
+       OFFLINE / SYNC STATUS BAR
+       ========================================================= -->
+  <div id="offlineStatusBar" class="offline-status-bar">
+    <span>📴 Offline Mode — የተቀመጡ ትምህርቶችና ኖቶች ያለ ኢንተርኔት ይሰራሉ</span>
   </div>
 
   <!-- =========================================================
@@ -1751,6 +1864,7 @@
 
           <div class="profile-tabs">
             <div class="p-tab active" onclick="eduSwitchAdminTab('ea-add', this)">➕ Add Quiz</div>
+            <div class="p-tab" onclick="eduSwitchAdminTab('ea-notes', this)">📖 Notes</div>
             <div class="p-tab" onclick="eduSwitchAdminTab('ea-notify', this)">📢 Notify</div>
             <div class="p-tab" onclick="eduSwitchAdminTab('ea-pay', this)">💳 Payments</div>
             <div class="p-tab" onclick="eduSwitchAdminTab('ea-manage', this)">🗑 Manage</div>
@@ -1881,6 +1995,68 @@
           <!-- STUDENT FEEDBACKS LIST -->
           <div id="ea-feedback" class="p-content">
             <div id="eduAdminFeedbackList"></div>
+          </div>
+
+          <!-- RICH TEXT SHORT NOTES EDITOR (ANTI-SHARE + PHONE STORAGE) -->
+          <div id="ea-notes" class="p-content">
+            <form id="eduAddNoteForm" onsubmit="eduAdminSaveShortNote(event)">
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <div class="form-group">
+                  <label>ደረጃ (Level)</label>
+                  <select id="enLevel">
+                    <option value="Remedial">Remedial</option>
+                    <option value="Freshman">Freshman</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>ስትሪም (Stream)</label>
+                  <select id="enStream">
+                    <option value="Natural">🧬 Natural</option>
+                    <option value="Social">📖 Social</option>
+                    <option value="Both">🔄 N/S (Natural & Social)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>ትምህርት (Subject)</label>
+                <input type="text" id="enSubject" list="eaSubjectList" placeholder="ምሳሌ: Biology, Physics..." required>
+              </div>
+              <div style="display:grid; grid-template-columns:2fr 1fr; gap:8px;">
+                <div class="form-group">
+                  <label>የኖቱ ርዕስ / ምዕራፍ (Chapter / Title)</label>
+                  <input type="text" id="enTitle" placeholder="ምሳሌ: Chapter 1 - Cell Biology" required>
+                </div>
+                <div class="form-group">
+                  <label>ዓይነት (Lock)</label>
+                  <select id="enType">
+                    <option value="free">🆓 Free</option>
+                    <option value="paid">🔒 VIP / Paid</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>የShort Note ጽሑፍ (Bold, Highlight, Quote, Heading)</label>
+                <div class="note-toolbar">
+                  <button type="button" class="note-tool-btn" onclick="eduInsertNoteFormat('**', '**', 'Bold Text')"><b>B</b> Bold</button>
+                  <button type="button" class="note-tool-btn" onclick="eduInsertNoteFormat('==', '==', 'Important')">🖍 Highlight</button>
+                  <button type="button" class="note-tool-btn" onclick="eduInsertNoteFormat('\n> ', '', 'Quote / Definition')">❝ Quote</button>
+                  <button type="button" class="note-tool-btn" onclick="eduInsertNoteFormat('\n# ', '', 'Heading')">H1</button>
+                  <button type="button" class="note-tool-btn" onclick="eduInsertNoteFormat('\n## ', '', 'Sub-heading')">H2</button>
+                  <button type="button" class="note-tool-btn" onclick="eduInsertNoteFormat('\n- ', '', 'Bullet point')">• List</button>
+                  <button type="button" class="note-tool-btn" onclick="eduInsertNoteFormat('\n:: ', ' ::', 'Formula / Key Tip')">💡 Box</button>
+                  <button type="button" class="note-tool-btn" onclick="eduInsertNoteFormat('`', '`', 'Term')">`Term`</button>
+                  <button type="button" class="note-tool-btn" style="background:var(--edu-bg); color:var(--edu-accent);" onclick="eduToggleNotePreview()">👁 Preview</button>
+                </div>
+                <textarea id="enBody" rows="9" placeholder="# Chapter 1: Cell Biology&#10;&#10;**Cell** is the basic ==structural and functional unit== of life.&#10;&#10;> All living organisms are composed of one or more cells.&#10;&#10;:: Remember: Prokaryotes lack a true nucleus! ::&#10;&#10;- Mitochondria: Powerhouse of the cell&#10;- Ribosome: Protein synthesis" required></textarea>
+              </div>
+              <div id="enPreviewBox" class="note-reader-card" style="display:none; margin-bottom:10px;">
+                <div style="font-size:0.72rem; font-weight:800; color:var(--edu-accent); margin-bottom:6px;">👁 Live Student Preview</div>
+                <div id="enPreviewBody" class="note-reader-body"></div>
+              </div>
+              <button type="submit" id="enSubmitBtn" class="btn-action btn-edu">💾 Save Short Note</button>
+            </form>
+            <h4 style="font-size:0.84rem; margin:14px 0 8px;">📚 የተጫኑ Short Notes</h4>
+            <div id="eduAdminNotesList"></div>
           </div>
         </div>
       </div>
@@ -2157,9 +2333,10 @@
     // =========================================================================
     // GLOBAL CONFIG & TELEGRAM INIT
     // =========================================================================
-    const tg = window.Telegram.WebApp;
-    tg.ready();
-    tg.expand();
+    const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : {
+      ready() {}, expand() {}, initDataUnsafe: {}
+    };
+    try { tg.ready(); tg.expand(); } catch(e) {}
 
     const DB_BASE = "https://wolkite-shop-default-rtdb.firebaseio.com";
     const FIREBASE_PRODUCTS = `${DB_BASE}/products`;
@@ -2176,7 +2353,18 @@
     const ADMIN_ID = 8356035160;
     const ADMIN_TG = "sorataju1";
     const BOT_APP_LINK = "https://t.me/wolkite_shopbot/wolkiteshop";
-    const currentUser = tg.initDataUnsafe?.user || { id: 0, first_name: "Guest", username: "" };
+    let currentUser = (() => {
+      const tgU = tg.initDataUnsafe?.user;
+      if (tgU && tgU.id) {
+        try { localStorage.setItem('bikat_saved_tg_user', JSON.stringify(tgU)); } catch(e) {}
+        return tgU;
+      }
+      try {
+        const saved = JSON.parse(localStorage.getItem('bikat_saved_tg_user') || 'null');
+        if (saved && saved.id) return saved;
+      } catch(e) {}
+      return { id: 0, first_name: "Guest", username: "" };
+    })();
 
     let currentAppMode = 'shop';
 
@@ -2900,6 +3088,153 @@
     const BIKAT_Q_BUCKETS = `${DB_BASE}/bikat/q_buckets`;
     const BIKAT_Q_ID_MAP = `${DB_BASE}/bikat/q_id_map`;
     const BIKAT_CATALOG = `${DB_BASE}/bikat/catalog`;
+    const BIKAT_NOTES_CATALOG = `${DB_BASE}/bikat/notes_catalog`;
+    const BIKAT_NOTES_BUCKETS = `${DB_BASE}/bikat/notes_buckets`;
+
+    let bikatNotesCatalog = {};
+    let eduOfflineSubjectsMap = {}; // Tracks which subjects are saved in phone's IndexedDB
+    let eduNoteFontSize = Number(localStorage.getItem('bikat_note_font_px') || 15);
+    let deferredPwaPrompt = null;
+
+    // =========================================================================
+    // INDEXEDDB PHONE STORAGE ENGINE (Holds 10,000+ Qs & Short Notes Offline!)
+    // =========================================================================
+    const BikatIDB = (() => {
+      let dbPromise = null;
+      function openDB() {
+        if (dbPromise) return dbPromise;
+        dbPromise = new Promise((resolve, reject) => {
+          if (!window.indexedDB) return resolve(null);
+          const req = indexedDB.open('BikatOfflineDB_v1', 1);
+          req.onupgradeneeded = (ev) => {
+            const db = ev.target.result;
+            if (!db.objectStoreNames.contains('chapters')) db.createObjectStore('chapters');
+            if (!db.objectStoreNames.contains('notes')) db.createObjectStore('notes');
+            if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta');
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        });
+        return dbPromise;
+      }
+      async function get(store, key) {
+        const db = await openDB();
+        if (!db) return null;
+        return new Promise(resolve => {
+          try {
+            const tx = db.transaction(store, 'readonly');
+            const r = tx.objectStore(store).get(key);
+            r.onsuccess = () => resolve(r.result ?? null);
+            r.onerror = () => resolve(null);
+          } catch(e) { resolve(null); }
+        });
+      }
+      async function set(store, key, val) {
+        const db = await openDB();
+        if (!db) return false;
+        return new Promise(resolve => {
+          try {
+            const tx = db.transaction(store, 'readwrite');
+            tx.objectStore(store).put(val, key);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          } catch(e) { resolve(false); }
+        });
+      }
+      async function del(store, key) {
+        const db = await openDB();
+        if (!db) return false;
+        return new Promise(resolve => {
+          try {
+            const tx = db.transaction(store, 'readwrite');
+            tx.objectStore(store).delete(key);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          } catch(e) { resolve(false); }
+        });
+      }
+      return { get, set, del };
+    })();
+
+    // Offline Progress Sync Queue (auto-syncs points & stats when internet returns!)
+    function eduQueueOfflineSync(item) {
+      try {
+        const key = `bikat_sync_q_${currentUser.id}`;
+        const q = JSON.parse(localStorage.getItem(key) || '[]');
+        q.push({ ...item, ts: Date.now() });
+        localStorage.setItem(key, JSON.stringify(q));
+      } catch(e) {}
+    }
+
+    async function eduFlushOfflineSyncQueue() {
+      if (!navigator.onLine || !currentUser.id) return;
+      const key = `bikat_sync_q_${currentUser.id}`;
+      let q = [];
+      try { q = JSON.parse(localStorage.getItem(key) || '[]'); } catch(e) {}
+      if (!q.length) return;
+
+      const remaining = [];
+      for (const item of q) {
+        try {
+          const res = await fetchWithTimeout(item.url, { method: item.method || 'PATCH', body: JSON.stringify(item.body) }, 12000);
+          if (!res.ok) remaining.push(item);
+        } catch(e) {
+          remaining.push(item);
+        }
+      }
+      try {
+        if (remaining.length) localStorage.setItem(key, JSON.stringify(remaining));
+        else localStorage.removeItem(key);
+      } catch(e) {}
+    }
+
+    function updateOnlineOfflineUI() {
+      const bar = document.getElementById('offlineStatusBar');
+      if (!bar) return;
+      if (!navigator.onLine) {
+        bar.classList.remove('is-online-sync');
+        bar.innerHTML = '<span>📴 Offline Mode — የተቀመጡ ትምህርቶችና ኖቶች ያለ ኢንተርኔት ይሰራሉ</span>';
+        bar.style.display = 'flex';
+      } else {
+        const hasPending = (() => {
+          try { return (JSON.parse(localStorage.getItem(`bikat_sync_q_${currentUser.id}`) || '[]')).length > 0; } catch(e) { return false; }
+        })();
+        if (hasPending) {
+          bar.classList.add('is-online-sync');
+          bar.innerHTML = '<span>🌐 ኢንተርኔት ተገኝቷል — የOffline ውጤቶችን ወደ Cloud በመላክ ላይ...</span>';
+          bar.style.display = 'flex';
+          eduFlushOfflineSyncQueue().then(() => {
+            setTimeout(() => { if (navigator.onLine) bar.style.display = 'none'; }, 1800);
+          });
+        } else {
+          bar.style.display = 'none';
+        }
+      }
+    }
+
+    window.addEventListener('online', updateOnlineOfflineUI);
+    window.addEventListener('offline', updateOnlineOfflineUI);
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPwaPrompt = e;
+      const b = document.getElementById('pwaInstallBanner');
+      if (b) b.style.display = 'flex';
+    });
+
+    async function triggerPwaInstall() {
+      if (deferredPwaPrompt) {
+        deferredPwaPrompt.prompt();
+        const choice = await deferredPwaPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          const b = document.getElementById('pwaInstallBanner');
+          if (b) b.style.display = 'none';
+        }
+        deferredPwaPrompt = null;
+      } else {
+        notifyUser("📲 ይህን አፕ Offline ለመጫን ሊንኩን በ Chrome Browser ከፍተው Menu (⋮) → 'Add to Home screen / Install App' ይጫኑ!");
+      }
+    }
 
     // Safe fetch with timeout so slow mobile networks never hang the UI
     async function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {
@@ -3098,6 +3433,10 @@
         if (bikatCatalog && Object.keys(bikatCatalog).length > 0) {
           localStorage.setItem('bikat_cache_catalog', JSON.stringify(bikatCatalog));
         }
+        if (bikatNotesCatalog && Object.keys(bikatNotesCatalog).length > 0) {
+          localStorage.setItem('bikat_cache_notes_cat', JSON.stringify(bikatNotesCatalog));
+        }
+        localStorage.setItem('bikat_offline_subjects', JSON.stringify(eduOfflineSubjectsMap));
         // Clear legacy bloated full-question cache if present
         localStorage.removeItem('bikat_cache_qs');
       } catch(e) {}
@@ -3110,9 +3449,13 @@
         const cAnn = localStorage.getItem('bikat_cache_ann');
         const cEc = localStorage.getItem('bikat_cache_ec');
         const cCat = localStorage.getItem('bikat_cache_catalog');
+        const cNCat = localStorage.getItem('bikat_cache_notes_cat');
+        const cOff = localStorage.getItem('bikat_offline_subjects');
         if (cAnn) bikatAnnouncements = JSON.parse(cAnn) || {};
         if (cEc) bikatExamControls = JSON.parse(cEc) || {};
         if (cCat) bikatCatalog = JSON.parse(cCat) || {};
+        if (cNCat) bikatNotesCatalog = JSON.parse(cNCat) || {};
+        if (cOff) eduOfflineSubjectsMap = JSON.parse(cOff) || {};
         if (cStu) {
           myStudent = JSON.parse(cStu);
           if (myStudent && myStudent.user_id) {
@@ -3137,20 +3480,29 @@
       bikatQuestions = Array.from(byId.values());
     }
 
-    // ULTRA-FAST O(1) CHAPTER LOADER (Scales to 100,000+ questions!)
-    // 1) RAM cache -> 2) LocalStorage LRU -> 3) Direct Firebase Bucket (/bikat/q_buckets/<key>) -> 4) Indexed query -> 5) Legacy fallback
+    // ULTRA-FAST O(1) CHAPTER LOADER (Scales to 100,000+ questions + Full Offline IndexedDB!)
+    // 1) RAM -> 2) Phone Storage (IndexedDB) -> 3) LocalStorage LRU -> 4) Firebase Bucket (/bikat/q_buckets/<key>) -> 5) Indexed query -> 6) Legacy fallback
     async function eduFetchChapterQuestionsOnDemand(level, stream, subject, chapter, category = 'chapter', forceRefresh = false) {
       const cacheKey = eduMakeBucketKey(category, level, stream, subject, chapter);
       if (!forceRefresh && eduChapterCache[cacheKey] && eduChapterCache[cacheKey].length > 0) {
         return eduChapterCache[cacheKey];
       }
       if (!forceRefresh) {
+        const idbHit = await BikatIDB.get('chapters', cacheKey);
+        if (idbHit && Array.isArray(idbHit.items) && idbHit.items.length > 0) {
+          eduChapterCache[cacheKey] = idbHit.items;
+          eduMergeLoadedQuestions(idbHit.items);
+          return idbHit.items;
+        }
         const localHit = eduReadChapterFromLocalLRU(cacheKey);
         if (localHit && localHit.length > 0) {
           eduChapterCache[cacheKey] = localHit;
           eduMergeLoadedQuestions(localHit);
           return localHit;
         }
+      }
+      if (!navigator.onLine) {
+        return [];
       }
 
       // Match all catalog buckets (handles exact stream + shared Both/N/S/All chapters!)
@@ -3398,11 +3750,13 @@
       // Stage 1: Lightweight personal profile + announcements + exam controls + subject catalog (~15 KB total -> opens in <0.5s!)
       eduSetLoadStatus('መረጃዎችን በመጫን ላይ...');
       try {
-        const [resMe, resA, resEC, resCat] = await Promise.all([
+        eduFlushOfflineSyncQueue();
+        const [resMe, resA, resEC, resCat, resNCat] = await Promise.all([
           fetchWithTimeout(`${BIKAT_STUDENTS}/${currentUser.id}.json`),
           fetchWithTimeout(`${BIKAT_ANNOUNCEMENTS}.json`),
           fetchWithTimeout(`${BIKAT_EXAM_CONTROLS}.json`),
-          fetchWithTimeout(`${BIKAT_CATALOG}.json`)
+          fetchWithTimeout(`${BIKAT_CATALOG}.json`),
+          fetchWithTimeout(`${BIKAT_NOTES_CATALOG}.json`)
         ]);
         const serverMe = await resMe.json();
         bikatAnnouncements = (await resA.json()) || {};
@@ -3410,6 +3764,10 @@
         const serverCat = await resCat.json();
         if (serverCat && typeof serverCat === 'object' && Object.keys(serverCat).length > 0) {
           bikatCatalog = serverCat;
+        }
+        const serverNCat = await resNCat.json();
+        if (serverNCat && typeof serverNCat === 'object') {
+          bikatNotesCatalog = serverNCat;
         }
 
         if (!serverMe) {
@@ -4148,6 +4506,17 @@
       stage.innerHTML = html;
     }
 
+    function eduGetSubjectNotesEntries(level, stream, subject) {
+      return Object.entries(bikatNotesCatalog || {})
+        .map(([k, v]) => ({ noteKey: k, ...v }))
+        .filter(n =>
+          n.level === level &&
+          eduStreamMatches(n.stream, stream) &&
+          String(n.subject || '').toLowerCase() === String(subject || '').toLowerCase()
+        )
+        .sort((a, b) => (a.created_at || '').localeCompare(b.created_at || ''));
+    }
+
     function eduSelectSubject(subject) {
       eduSetStepper(3);
       eduNav.subject = subject;
@@ -4159,6 +4528,36 @@
       );
       const chapCount = new Set(subEntries.filter(e => e.cat === 'chapter').map(e => e.chapter)).size;
       const examCount = new Set(subEntries.filter(e => e.cat === 'subject_exam').map(e => e.chapter)).size;
+      const noteEntries = eduGetSubjectNotesEntries(eduNav.level, eduNav.stream, subject);
+      const noteCount = noteEntries.length;
+
+      const offKey = eduSafeKey(`${eduNav.level}__${eduNav.stream}__${subject}`);
+      const offMeta = eduOfflineSubjectsMap[offKey];
+      const offlineCardHtml = offMeta
+        ? `<div class="subject-offline-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div style="font-size:0.78rem; line-height:1.4;">
+                <strong style="color:#059669;">✅ Offline ስልክዎ ላይ ተቀምጧል</strong><br>
+                <span style="color:var(--gray);">${offMeta.savedQuestions || 0} ጥያቄ • ${offMeta.savedNotes || 0} ኖት ${offMeta.lockedSkipped ? `(🔒 ${offMeta.lockedSkipped} የተቆለፉ አልወረዱም)` : ''}</span>
+              </div>
+              <div style="display:flex; gap:5px; flex-shrink:0;">
+                <button type="button" class="btn-back-sm" style="background:var(--edu-bg); color:var(--edu-accent);" onclick="eduDownloadSubjectOffline('${escAttr(subject)}')">🔄 Update</button>
+                <button type="button" class="btn-back-sm" style="background:rgba(239,68,68,0.12); color:var(--danger);" onclick="eduRemoveSubjectOffline('${escAttr(subject)}')">🗑</button>
+              </div>
+            </div>
+            <div id="eduSubOfflineProgress" style="display:none; margin-top:8px; font-size:0.74rem; color:var(--edu-accent); font-weight:700;"></div>
+          </div>`
+        : `<div class="subject-offline-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div style="font-size:0.77rem; line-height:1.4;">
+                <strong style="color:var(--text);">📲 ሙሉ ${escHtml(subject)} Offline አውርድ</strong><br>
+                <span style="color:var(--gray);">የተከፈቱ ጥያቄዎችና ኖቶች ስልክዎ ላይ ይቀመጣሉ (🔒 ቁልፍ የሆኑ ቁልፍ ይሆናሉ)</span>
+              </div>
+              <button type="button" id="eduSubOfflineBtn" class="btn-action btn-tg" style="width:auto; padding:8px 12px; font-size:0.74rem; flex-shrink:0;" onclick="eduDownloadSubjectOffline('${escAttr(subject)}')">⬇️ Save Offline</button>
+            </div>
+            <div id="eduSubOfflineProgress" style="display:none; margin-top:8px; font-size:0.74rem; color:var(--edu-accent); font-weight:700;"></div>
+          </div>`;
+
       const invSlots = eduGetAvailableInviteSlots(myStudent);
       const inviteBanner = (invSlots > 0 && !eduHasFullSubjectAccess(subject))
         ? `<div class="section-card" style="background:var(--gold-bg); border-color:var(--gold); text-align:center;">
@@ -4173,6 +4572,7 @@
           <strong style="font-size:0.92rem; color:var(--edu-accent);">📘 ${escHtml(subject)}</strong>
         </div>
         ${inviteBanner}
+        ${offlineCardHtml}
         <p style="font-size:0.8rem; color:var(--gray); margin-bottom:12px;">የሚፈልጉትን አማራጭ ይምረጡ👇</p>
         <div class="edu-choice-grid">
           <div class="edu-choice-card q-choice" onclick="eduShowSubjectChapters('${escAttr(subject)}')">
@@ -4185,7 +4585,411 @@
             <div class="edu-choice-title">Exams</div>
             <div class="edu-choice-sub">Mid & Final ፈተናዎች<br><b>${examCount} ፈተና</b></div>
           </div>
+          <div class="edu-choice-card n-choice" onclick="eduShowSubjectNotes('${escAttr(subject)}')">
+            <div class="edu-choice-icon">📖</div>
+            <div class="edu-choice-title">Short Notes (Offline Reader)</div>
+            <div class="edu-choice-sub">በስልክ Storage ላይ የሚቀመጡ የተደራጁ ማስታወሻዎች<br><b>${noteCount} ኖት</b></div>
+          </div>
         </div>`;
+    }
+
+    // =========================================================================
+    // FULL SUBJECT OFFLINE DOWNLOADER (STRICTLY RESPECTS PAID/VIP LOCKS!)
+    // =========================================================================
+    async function eduDownloadSubjectOffline(subject) {
+      if (!navigator.onLine) {
+        notifyUser("📴 Offline ለማውረድ መጀመሪያ ኢንተርኔት ያብሩ!");
+        return;
+      }
+      const progEl = document.getElementById('eduSubOfflineProgress');
+      const btn = document.getElementById('eduSubOfflineBtn');
+      if (btn) btn.disabled = true;
+      if (progEl) { progEl.style.display = 'block'; progEl.innerText = '⏳ የትምህርቱን ምዕራፎች በመፈተሽ ላይ...'; }
+
+      const level = eduNav.level;
+      const stream = eduNav.stream;
+      const subEntries = eduGetCatalogEntries().filter(e =>
+        (e.cat === 'chapter' || e.cat === 'subject_exam') &&
+        e.level === level &&
+        eduStreamMatches(e.stream, stream) &&
+        e.subject === subject
+      );
+      const noteEntries = eduGetSubjectNotesEntries(level, stream, subject);
+
+      // Deduplicate chapters & exams
+      const uniqueTargets = [];
+      const seenT = new Set();
+      subEntries.forEach(e => {
+        const k = `${e.cat}|${e.chapter}`;
+        if (!seenT.has(k)) {
+          seenT.add(k);
+          uniqueTargets.push({ cat: e.cat, chapter: e.chapter });
+        }
+      });
+
+      let savedQuestions = 0;
+      let lockedSkipped = 0;
+      const savedBucketKeys = [];
+      const savedNoteKeys = [];
+      const totalSteps = uniqueTargets.length + noteEntries.length;
+      let doneSteps = 0;
+
+      try {
+        for (const t of uniqueTargets) {
+          doneSteps += 1;
+          if (progEl) progEl.innerText = `⬇️ በማውረድ ላይ (${doneSteps}/${totalSteps}): ${t.chapter}...`;
+
+          const hasAccess = (t.cat === 'subject_exam')
+            ? eduHasFullSubjectAccess(subject)
+            : eduHasChapterAccess(subject, t.chapter, level, stream, false);
+
+          const rawList = await eduFetchChapterQuestionsOnDemand(level, stream, subject, t.chapter, t.cat, true);
+          // SECURITY: Strip paid questions if chapter/exam is LOCKED so locked items NEVER enter phone storage!
+          const safeList = hasAccess ? rawList : rawList.filter(q => (q.question_type || 'free') === 'free');
+          if (!hasAccess && rawList.length > safeList.length) {
+            lockedSkipped += 1;
+          }
+          const cacheKey = eduMakeBucketKey(t.cat, level, stream, subject, t.chapter);
+          if (safeList.length > 0) {
+            await BikatIDB.set('chapters', cacheKey, {
+              ts: Date.now(), subject, chapter: t.chapter, cat: t.cat, items: safeList
+            });
+            eduChapterCache[cacheKey] = safeList;
+            savedBucketKeys.push(cacheKey);
+            savedQuestions += safeList.length;
+          }
+        }
+
+        // Also save unlocked Short Notes into phone IndexedDB storage
+        let savedNotes = 0;
+        const hasFullSub = eduHasFullSubjectAccess(subject);
+        for (const n of noteEntries) {
+          doneSteps += 1;
+          if (progEl) progEl.innerText = `📖 ኖት በማውረድ ላይ (${doneSteps}/${totalSteps}): ${n.title}...`;
+          const noteLocked = (n.note_type === 'paid') && !hasFullSub;
+          if (noteLocked) {
+            lockedSkipped += 1;
+            continue;
+          }
+          const noteObj = await eduFetchShortNoteOnDemand(n.noteKey, true);
+          if (noteObj) {
+            await BikatIDB.set('notes', n.noteKey, { ts: Date.now(), ...noteObj });
+            savedNoteKeys.push(n.noteKey);
+            savedNotes += 1;
+          }
+        }
+
+        const offKey = eduSafeKey(`${level}__${stream}__${subject}`);
+        eduOfflineSubjectsMap[offKey] = {
+          subject, level, stream,
+          savedAt: Date.now(),
+          savedQuestions,
+          savedNotes,
+          lockedSkipped,
+          bucketKeys: savedBucketKeys,
+          noteKeys: savedNoteKeys
+        };
+        eduSaveLocalCache();
+        notifyUser(`✅ ${subject} ስልክዎ Storage ላይ ተቀምጧል!
+• ${savedQuestions} ጥያቄዎች
+• ${savedNotes} Short Notes${lockedSkipped ? `
+• 🔒 ${lockedSkipped} የተቆለፉ ምዕራፎች/ኖቶች ቁልፍ ሆነው ቀርተዋል` : ''}`);
+        eduSelectSubject(subject);
+      } catch(e) {
+        notifyUser("⚠️ በማውረድ ላይ ችግር ተፈጥሯል፣ ኔትወርክዎን ቼክ አድርገው እንደገና ይሞክሩ።");
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function eduRemoveSubjectOffline(subject) {
+      const offKey = eduSafeKey(`${eduNav.level}__${eduNav.stream}__${subject}`);
+      const meta = eduOfflineSubjectsMap[offKey];
+      if (!meta) return;
+      if (!confirm(`የ ${subject} Offline ፋይሎችን ከስልክዎ ማጥፋት ይፈልጋሉ?`)) return;
+      for (const bk of (meta.bucketKeys || [])) {
+        await BikatIDB.del('chapters', bk);
+        delete eduChapterCache[bk];
+      }
+      for (const nk of (meta.noteKeys || [])) {
+        await BikatIDB.del('notes', nk);
+      }
+      delete eduOfflineSubjectsMap[offKey];
+      eduSaveLocalCache();
+      notifyUser(`🗑 የ ${subject} Offline ዳታ ከስልክዎ ጠፍቷል።`);
+      eduSelectSubject(subject);
+    }
+
+    // =========================================================================
+    // RICH-TEXT PROTECTED SHORT NOTES (PHONE STORAGE + ANTI-SHARE READER)
+    // =========================================================================
+    function eduRenderRichNoteHtml(rawText) {
+      const lines = String(rawText || '').replace(/
+/g, '
+').split('
+');
+      let html = '';
+      let inList = false;
+
+      const formatInline = (s) => {
+        let t = escHtml(s);
+        // Highlight: ==text==
+        t = t.replace(/==(.+?)==/g, '<mark class="nr-hl">$1</mark>');
+        // Bold: **text**
+        t = t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+        // Italic: *text*
+        t = t.replace(/(^|[^\*])\*([^\*
+]+?)\*(?!\*)/g, '$1<em>$2</em>');
+        // Inline Term/Code: `text`
+        t = t.replace(/`([^`]+?)`/g, '<code class="nr-term">$1</code>');
+        return t;
+      };
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) {
+          if (inList) { html += '</ul>'; inList = false; }
+          continue;
+        }
+        if (line === '---' || line === '***') {
+          if (inList) { html += '</ul>'; inList = false; }
+          html += '<hr class="nr-hr">';
+        } else if (line.startsWith('## ')) {
+          if (inList) { html += '</ul>'; inList = false; }
+          html += `<h3 class="nr-h2">${formatInline(line.slice(3))}</h3>`;
+        } else if (line.startsWith('# ')) {
+          if (inList) { html += '</ul>'; inList = false; }
+          html += `<h2 class="nr-h1">${formatInline(line.slice(2))}</h2>`;
+        } else if (line.startsWith('> ')) {
+          if (inList) { html += '</ul>'; inList = false; }
+          html += `<blockquote class="nr-quote">${formatInline(line.slice(2))}</blockquote>`;
+        } else if (line.startsWith('::') && line.endsWith('::') && line.length > 4) {
+          if (inList) { html += '</ul>'; inList = false; }
+          html += `<div class="nr-callout">💡 ${formatInline(line.slice(2, -2).trim())}</div>`;
+        } else if (line.startsWith('- ') || line.startsWith('• ')) {
+          if (!inList) { html += '<ul class="nr-list">'; inList = true; }
+          html += `<li>${formatInline(line.slice(2))}</li>`;
+        } else {
+          if (inList) { html += '</ul>'; inList = false; }
+          html += `<p style="margin-bottom:8px;">${formatInline(line)}</p>`;
+        }
+      }
+      if (inList) html += '</ul>';
+      return html || '<p style="color:var(--gray);">ባዶ ማስታወሻ</p>';
+    }
+
+    async function eduFetchShortNoteOnDemand(noteKey, forceRefresh = false) {
+      if (!forceRefresh) {
+        const idbNote = await BikatIDB.get('notes', noteKey);
+        if (idbNote && idbNote.body) return idbNote;
+      }
+      if (!navigator.onLine) return null;
+      try {
+        const res = await fetchWithTimeout(`${BIKAT_NOTES_BUCKETS}/${noteKey}.json`, {}, 12000);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.body) {
+            // Save directly into Phone Storage (IndexedDB) so next read is 100% offline & zero server cost!
+            await BikatIDB.set('notes', noteKey, { ts: Date.now(), ...data });
+            return data;
+          }
+        }
+      } catch(e) {}
+      return null;
+    }
+
+    function eduShowSubjectNotes(subject) {
+      eduNav.subject = subject;
+      eduNav.mode = 'notes';
+      const stage = document.getElementById('eduQuizStage');
+      const notes = eduGetSubjectNotesEntries(eduNav.level, eduNav.stream, subject);
+      const hasFullSub = eduHasFullSubjectAccess(subject);
+
+      let html = `
+        <div class="edu-back-row">
+          <button class="btn-back-sm" onclick="eduSelectSubject('${escAttr(subject)}')">🔙 Back</button>
+          <strong style="font-size:0.9rem; color:var(--secondary);">📖 ${escHtml(subject)} • Short Notes</strong>
+        </div>`;
+
+      if (notes.length === 0) {
+        html += `<div class="section-card" style="text-align:center;">
+          <p style="font-size:0.84rem; color:var(--gray); margin-bottom:10px;">ለ <b>${escHtml(subject)}</b> እስካሁን Short Note አልተጨመረም።</p>
+          <a class="btn-action btn-edu" href="https://t.me/bikat_quiz" target="_blank">📢 Check @bikat_quiz Channel</a>
+        </div>`;
+      } else {
+        notes.forEach(n => {
+          const isPaid = n.note_type === 'paid';
+          const icon = !isPaid ? '🆓' : (hasFullSub ? '🔓' : '🔒');
+          html += `<button class="edu-list-btn" onclick="eduOpenShortNoteReader('${escAttr(n.noteKey)}')">
+            <span>📖 ${escHtml(n.title)}</span>
+            <span>${icon} ➔</span>
+          </button>`;
+        });
+      }
+      stage.innerHTML = html;
+    }
+
+    async function eduOpenShortNoteReader(noteKey) {
+      const meta = bikatNotesCatalog[noteKey];
+      const stage = document.getElementById('eduQuizStage');
+      if (!meta) return;
+
+      const isPaid = meta.note_type === 'paid';
+      if (isPaid && !eduHasFullSubjectAccess(meta.subject)) {
+        stage.innerHTML = eduBuildLockedScreenHtml(meta.subject, meta.title, `eduShowSubjectNotes('${escAttr(meta.subject)}')`);
+        return;
+      }
+
+      stage.innerHTML = `<div class="stage-load-pill"><span class="mini-spinner"></span><span>ማስታወሻውን በመክፈት ላይ...</span></div>`;
+      const note = await eduFetchShortNoteOnDemand(noteKey);
+      if (!note) {
+        stage.innerHTML = `
+          <div class="section-card" style="text-align:center;">
+            <p style="font-size:0.85rem; color:var(--danger); margin-bottom:10px;">📴 ኢንተርኔት የለም! ይህ ማስታወሻ ገና ስልክዎ ላይ አልወረደም።</p>
+            <button class="btn-back-sm" onclick="eduShowSubjectNotes('${escAttr(meta.subject)}')">🔙 Back</button>
+          </div>`;
+        return;
+      }
+
+      const wmText = `BIKAT • ID ${currentUser.id || 'Student'}`;
+      stage.innerHTML = `
+        <div class="edu-back-row">
+          <button class="btn-back-sm" onclick="eduShowSubjectNotes('${escAttr(meta.subject)}')">🔙 Notes</button>
+          <div style="display:flex; gap:5px; align-items:center;">
+            <button class="btn-back-sm" onclick="eduAdjustNoteFont(-1)">A-</button>
+            <button class="btn-back-sm" onclick="eduAdjustNoteFont(1)">A+</button>
+          </div>
+        </div>
+        <div class="note-reader-card" oncontextmenu="return false;" oncopy="return false;">
+          <div class="note-watermark">${Array(8).fill(`<span>${escHtml(wmText)}</span>`).join('')}</div>
+          <div style="position:relative; z-index:1; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
+            <strong style="font-size:0.96rem; color:var(--edu-accent);">📖 ${escHtml(note.title)}</strong>
+            <span style="font-size:0.66rem; background:rgba(16,185,129,0.14); color:#059669; padding:3px 8px; border-radius:999px; font-weight:800; white-space:nowrap;">💾 Offline Saved</span>
+          </div>
+          <div id="eduNoteReaderBody" class="note-reader-body" style="font-size:${eduNoteFontSize}px;">
+            ${eduRenderRichNoteHtml(note.body)}
+          </div>
+        </div>`;
+    }
+
+    function eduAdjustNoteFont(delta) {
+      eduNoteFontSize = Math.max(12, Math.min(22, eduNoteFontSize + delta));
+      try { localStorage.setItem('bikat_note_font_px', String(eduNoteFontSize)); } catch(e) {}
+      const el = document.getElementById('eduNoteReaderBody');
+      if (el) el.style.fontSize = `${eduNoteFontSize}px`;
+    }
+
+    // Admin Note Toolbar & Save/Manage Helpers
+    function eduInsertNoteFormat(prefix, suffix, placeholder) {
+      const ta = document.getElementById('enBody');
+      if (!ta) return;
+      const start = ta.selectionStart || 0;
+      const end = ta.selectionEnd || 0;
+      const sel = ta.value.substring(start, end) || placeholder;
+      ta.value = ta.value.substring(0, start) + prefix + sel + suffix + ta.value.substring(end);
+      ta.focus();
+      ta.selectionStart = start + prefix.length;
+      ta.selectionEnd = start + prefix.length + sel.length;
+      const pv = document.getElementById('enPreviewBox');
+      if (pv && pv.style.display !== 'none') {
+        document.getElementById('enPreviewBody').innerHTML = eduRenderRichNoteHtml(ta.value);
+      }
+    }
+
+    function eduToggleNotePreview() {
+      const pv = document.getElementById('enPreviewBox');
+      const ta = document.getElementById('enBody');
+      if (!pv || !ta) return;
+      if (pv.style.display === 'none') {
+        document.getElementById('enPreviewBody').innerHTML = eduRenderRichNoteHtml(ta.value);
+        pv.style.display = 'block';
+      } else {
+        pv.style.display = 'none';
+      }
+    }
+
+    async function eduAdminSaveShortNote(e) {
+      e.preventDefault();
+      const level = document.getElementById('enLevel').value;
+      const stream = document.getElementById('enStream').value;
+      const subject = document.getElementById('enSubject').value.trim();
+      const title = document.getElementById('enTitle').value.trim();
+      const note_type = document.getElementById('enType').value;
+      const body = document.getElementById('enBody').value.trim();
+      if (!subject || !title || !body) return;
+
+      const btn = document.getElementById('enSubmitBtn');
+      btn.innerText = 'በማስቀመጥ ላይ...'; btn.disabled = true;
+      const noteKey = eduSafeKey(`${level}__${stream}__${subject}__${title}`);
+      const meta = { noteKey, level, stream, subject, title, note_type, created_at: new Date().toISOString() };
+      const fullNote = { ...meta, body };
+
+      try {
+        await Promise.all([
+          fetchWithTimeout(`${BIKAT_NOTES_BUCKETS}/${noteKey}.json`, { method: 'PUT', body: JSON.stringify(fullNote) }, 15000),
+          fetchWithTimeout(`${BIKAT_NOTES_CATALOG}/${noteKey}.json`, { method: 'PUT', body: JSON.stringify(meta) }, 15000)
+        ]);
+        bikatNotesCatalog[noteKey] = meta;
+        await BikatIDB.set('notes', noteKey, { ts: Date.now(), ...fullNote });
+        eduSaveLocalCache();
+        document.getElementById('enTitle').value = '';
+        document.getElementById('enBody').value = '';
+        document.getElementById('enPreviewBox').style.display = 'none';
+        notifyUser(`✅ Short Note "${title}" ተቀምጧል! ተማሪዎች ሲከፍቱት በቀጥታ ስልካቸው Storage ላይ ይቀመጣል።`);
+        eduRenderAdminNotesList();
+      } catch(err) {
+        notifyUser('ስህተት ተፈጥሯል፣ እንደገና ይሞክሩ!');
+      } finally {
+        btn.innerText = '💾 Save Short Note'; btn.disabled = false;
+      }
+    }
+
+    function eduRenderAdminNotesList() {
+      const box = document.getElementById('eduAdminNotesList');
+      if (!box) return;
+      const list = Object.entries(bikatNotesCatalog || {}).map(([k, v]) => ({ noteKey: k, ...v }));
+      if (list.length === 0) {
+        box.innerHTML = '<p style="font-size:0.78rem; color:var(--gray); text-align:center;">እስካሁን የተጨመረ Short Note የለም።</p>';
+        return;
+      }
+      box.innerHTML = list.map(n => {
+        const isPaid = n.note_type === 'paid';
+        return `<div style="background:var(--surface); padding:8px 10px; border-radius:8px; border:1px solid var(--border); margin-bottom:6px; font-size:0.78rem; display:flex; justify-content:space-between; align-items:center; gap:6px;">
+          <div style="flex:1; min-width:0;">
+            <b>📖 ${escHtml(n.title)}</b><br>
+            <small style="color:var(--gray);">${escHtml(n.level)} (${escHtml(n.stream)}) • ${escHtml(n.subject)} • ${isPaid ? '🔒 Paid' : '🆓 Free'}</small>
+          </div>
+          <div style="display:flex; gap:4px; flex-shrink:0;">
+            <button type="button" style="background:${isPaid ? '#10B981' : '#F59E0B'}; color:white; border:none; padding:5px 7px; border-radius:6px; font-size:0.7rem; font-weight:bold; cursor:pointer;" onclick="eduAdminToggleNoteType('${escAttr(n.noteKey)}', '${isPaid ? 'free' : 'paid'}')">${isPaid ? '🆓 Free' : '🔒 Paid'}</button>
+            <button type="button" style="background:var(--danger); color:white; border:none; padding:5px 7px; border-radius:6px; font-size:0.7rem; cursor:pointer;" onclick="eduAdminDeleteNote('${escAttr(n.noteKey)}')">🗑</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    async function eduAdminToggleNoteType(noteKey, newType) {
+      try {
+        await Promise.all([
+          fetchWithTimeout(`${BIKAT_NOTES_CATALOG}/${noteKey}.json`, { method: 'PATCH', body: JSON.stringify({ note_type: newType }) }),
+          fetchWithTimeout(`${BIKAT_NOTES_BUCKETS}/${noteKey}.json`, { method: 'PATCH', body: JSON.stringify({ note_type: newType }) })
+        ]);
+        if (bikatNotesCatalog[noteKey]) bikatNotesCatalog[noteKey].note_type = newType;
+        eduSaveLocalCache();
+        eduRenderAdminNotesList();
+      } catch(e) {}
+    }
+
+    async function eduAdminDeleteNote(noteKey) {
+      if (!confirm('ይህን Short Note ማጥፋት ይፈልጋሉ?')) return;
+      try {
+        await Promise.all([
+          fetchWithTimeout(`${BIKAT_NOTES_CATALOG}/${noteKey}.json`, { method: 'DELETE' }),
+          fetchWithTimeout(`${BIKAT_NOTES_BUCKETS}/${noteKey}.json`, { method: 'DELETE' })
+        ]);
+        delete bikatNotesCatalog[noteKey];
+        await BikatIDB.del('notes', noteKey);
+        eduSaveLocalCache();
+        eduRenderAdminNotesList();
+      } catch(e) {}
     }
 
     function eduShowSubjectChapters(subject) {
@@ -4516,12 +5320,16 @@
       cStat.last_practiced = new Date().toISOString();
       myStudent.chapter_stats[cKey] = cStat;
 
-      fetch(`${BIKAT_STUDENTS}/${currentUser.id}/daily_stats/${todayKey}.json`, {
-        method: 'PUT', body: JSON.stringify(dStat)
-      }).catch(() => {});
-      fetch(`${BIKAT_STUDENTS}/${currentUser.id}/chapter_stats/${cKey}.json`, {
-        method: 'PUT', body: JSON.stringify(cStat)
-      }).catch(() => {});
+      eduSaveLocalCache();
+      const dUrl = `${BIKAT_STUDENTS}/${currentUser.id}/daily_stats/${todayKey}.json`;
+      const cUrl = `${BIKAT_STUDENTS}/${currentUser.id}/chapter_stats/${cKey}.json`;
+      if (navigator.onLine) {
+        fetch(dUrl, { method: 'PUT', body: JSON.stringify(dStat) }).catch(() => eduQueueOfflineSync({ url: dUrl, method: 'PUT', body: dStat }));
+        fetch(cUrl, { method: 'PUT', body: JSON.stringify(cStat) }).catch(() => eduQueueOfflineSync({ url: cUrl, method: 'PUT', body: cStat }));
+      } else {
+        eduQueueOfflineSync({ url: dUrl, method: 'PUT', body: dStat });
+        eduQueueOfflineSync({ url: cUrl, method: 'PUT', body: cStat });
+      }
     }
 
     function eduBuildReviewItemsHtml(reviewItems) {
@@ -4932,13 +5740,16 @@
           eduActiveQuiz.earned += 2;
           feedbackMsg = '✅ <b>ትክክል መልሰዋል! (+2 ነጥብ አግኝተዋል)</b>';
           eduRenderHero();
-          fetch(`${BIKAT_STUDENTS}/${currentUser.id}.json`, {
-            method: 'PATCH',
-            body: JSON.stringify(ptsPatch)
-          }).catch(() => {});
-          fetch(`${BIKAT_STUDENTS}/${currentUser.id}/answered_questions/${q.id}.json`, {
-            method: 'PUT', body: 'true'
-          }).catch(() => {});
+          eduSaveLocalCache();
+          const pUrl = `${BIKAT_STUDENTS}/${currentUser.id}.json`;
+          const aUrl = `${BIKAT_STUDENTS}/${currentUser.id}/answered_questions/${q.id}.json`;
+          if (navigator.onLine) {
+            fetch(pUrl, { method: 'PATCH', body: JSON.stringify(ptsPatch) }).catch(() => eduQueueOfflineSync({ url: pUrl, method: 'PATCH', body: ptsPatch }));
+            fetch(aUrl, { method: 'PUT', body: 'true' }).catch(() => eduQueueOfflineSync({ url: aUrl, method: 'PUT', body: true }));
+          } else {
+            eduQueueOfflineSync({ url: pUrl, method: 'PATCH', body: ptsPatch });
+            eduQueueOfflineSync({ url: aUrl, method: 'PUT', body: true });
+          }
           eduProcessPointMilestones(eduActiveQuiz.subject, eduActiveQuiz.chapter);
         } else {
           feedbackMsg = '✅ <b>ትክክል መልሰዋል!</b> <small>(ቀድሞ ስለመለሱት ተጨማሪ ነጥብ አይሰጥም)</small>';
@@ -6352,6 +7163,7 @@
       }
 
       eduRenderAdminStudentsList();
+      eduRenderAdminNotesList();
 
       // Student Feedbacks list (next to Students tab)
       const fbArr = Object.values(bikatFeedbacks || {}).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
@@ -6821,6 +7633,10 @@
     };
 
     initTheme();
+    updateOnlineOfflineUI();
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
     initSuperApp();
     const _initStartParam = getStartParam();
     if (_initStartParam && (_initStartParam.startsWith('p_') || _initStartParam.startsWith('ref_') || _initStartParam.startsWith('ch_') || _initStartParam === 'edu')) {
