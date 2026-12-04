@@ -1,9 +1,8 @@
-const CACHE_NAME = 'wolkite-hub-pwa-v2';
+const CACHE_NAME = 'wolkite-hub-pwa-v4';
 const APP_SHELL = [
   './',
   './index.html',
-  './manifest.json',
-  './icon.svg'
+  './manifest.json'
 ];
 
 self.addEventListener('install', (event) => {
@@ -27,12 +26,10 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  // Let Firebase Realtime DB requests go directly to network (IndexedDB handles offline data!)
   if (url.hostname.includes('firebaseio.com')) {
     return;
   }
 
-  // App shell & navigation: Network-first with automatic Offline Cache fallback
   if (req.mode === 'navigate' || url.origin === self.location.origin) {
     event.respondWith(
       fetch(req)
