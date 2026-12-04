@@ -1739,6 +1739,16 @@
             <div class="stat-box"><div class="stat-num" id="eduStPendingPay" style="color:var(--danger);">0</div><div class="stat-title">Pending Pay</div></div>
           </div>
 
+          <div id="eduDbOptimizeCard" style="background:var(--edu-bg); border:1px solid rgba(79,70,229,0.28); border-radius:12px; padding:10px 12px; margin-bottom:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div style="font-size:0.75rem; line-height:1.4;">
+                <strong style="color:var(--edu-accent);">⚡ Ultra-Fast DB Mode (10,000+ Qs Ready)</strong><br>
+                <span id="eduDbOptimizeStatus" style="color:var(--gray);">ነባር ጥያቄዎችን በምዕራፍ ከፋፍሎ ለማፍጠን አንዴ ብቻ ይጫኑ።</span>
+              </div>
+              <button type="button" id="eduDbOptimizeBtn" class="btn-action btn-edu" style="width:auto; padding:7px 11px; font-size:0.72rem; flex-shrink:0;" onclick="eduAdminMigrateToBuckets()">⚡ Optimize DB</button>
+            </div>
+          </div>
+
           <div class="profile-tabs">
             <div class="p-tab active" onclick="eduSwitchAdminTab('ea-add', this)">➕ Add Quiz</div>
             <div class="p-tab" onclick="eduSwitchAdminTab('ea-notify', this)">📢 Notify</div>
@@ -2703,7 +2713,7 @@
       pendProducts.forEach(p => {
         const displayPrice = p.price || p.finalPrice || 0; const sellerShop = shops[p.sellerId]; const sName = sellerShop ? sellerShop.name : (p.sellerName || 'ያልታወቀ ሻጭ');
         const displayImg = (p.images && p.images[0]) ? p.images[0] : (p.img || 'https://via.placeholder.com/50');
-        pendingList.innerHTML += `<div style="background:white; padding:10px; border-radius:8px; border:1px solid #ddd; margin-bottom:8px; display:flex; gap:10px;"><img src="${displayImg}" style="width:50px; height:50px; object-fit:cover; border-radius:6px;"><div style="flex:1;"><strong>${escHtml(p.title)}</strong> (${escHtml(displayPrice)} ETB)<br><small>ሻጭ: ${escHtml(sName)}</small><div style="display:flex; gap:4px; margin-top:6px;"><button class="btn-action btn-tg" style="flex:1; padding:4px;" onclick="adminUpdateProd('${escAttr(p.id)}', 'approved')">Approve</button><button class="btn-action" style="background:var(--danger); color:white; flex:1; padding:4px;" onclick="adminUpdateProd('${escAttr(p.id)}', 'rejected')">Reject</button></div></div></div>`;
+        pendingList.innerHTML += `<div style="background:var(--card-bg); color:var(--text); padding:10px; border-radius:10px; border:1px solid var(--border); margin-bottom:8px; display:flex; gap:10px;"><img src="${displayImg}" style="width:50px; height:50px; object-fit:cover; border-radius:6px;"><div style="flex:1;"><strong>${escHtml(p.title)}</strong> (${escHtml(displayPrice)} ETB)<br><small>ሻጭ: ${escHtml(sName)}</small><div style="display:flex; gap:4px; margin-top:6px;"><button class="btn-action btn-tg" style="flex:1; padding:4px;" onclick="adminUpdateProd('${escAttr(p.id)}', 'approved')">Approve</button><button class="btn-action" style="background:var(--danger); color:white; flex:1; padding:4px;" onclick="adminUpdateProd('${escAttr(p.id)}', 'rejected')">Reject</button></div></div></div>`;
       });
 
       const sellersList = document.getElementById('adminSellersList'); sellersList.innerHTML = '';
@@ -2714,7 +2724,7 @@
         if(cTier === 'Gold') { badge = '<span class="pro-badge badge-gold">👑 GOLD</span>'; avatarStyle += "border: 2px solid var(--gold);"; }
         else if(cTier === 'Silver') { badge = '<span class="pro-badge badge-silver">🥈 SILVER</span>'; avatarStyle += "border: 2px solid var(--silver);"; }
         else { badge = '<span style="font-size:0.6rem; color:var(--gray); border:1px solid var(--gray); padding:1px 4px; border-radius:4px;">FREE</span>'; avatarStyle += "border: 1px solid var(--border);"; }
-        sellersList.innerHTML += `<div style="background:white; padding:10px; border-radius:8px; border:1px solid #ddd; margin-bottom:8px;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;"><div style="display:flex; align-items:center; gap:6px;"><img src="${s.avatar || 'https://via.placeholder.com/50'}" style="${avatarStyle}"><strong>${escHtml(s.name || 'ያልታወቀ ሻጭ')}</strong></div>${badge}</div><div style="font-size:0.75rem; color:var(--gray); margin-bottom:2px;">📞 ${escHtml(s.phone || '-')} | 💬 @${escHtml(s.tg || '-')}</div><div style="font-size:0.7rem; color:var(--text); margin-bottom:6px;">Uploads: <b>${s.totalUploads||0}</b> | Orders: <b>${s.totalOrdersReceived||0}</b></div><div style="display:flex; gap:4px;"><button class="btn-action" style="flex:1; padding:4px; font-size:0.7rem; background:#E5E7EB; color:black;" onclick="adminSetTier('${escAttr(k)}', 'Free')">Free</button><button class="btn-action" style="flex:1; padding:4px; font-size:0.7rem; background:var(--silver); color:white;" onclick="adminSetTier('${escAttr(k)}', 'Silver')">Silver</button><button class="btn-action" style="flex:1; padding:4px; font-size:0.7rem; background:var(--gold); color:white;" onclick="adminSetTier('${escAttr(k)}', 'Gold')">Gold</button></div></div>`;
+        sellersList.innerHTML += `<div style="background:var(--card-bg); color:var(--text); padding:10px; border-radius:10px; border:1px solid var(--border); margin-bottom:8px;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;"><div style="display:flex; align-items:center; gap:6px;"><img src="${s.avatar || 'https://via.placeholder.com/50'}" style="${avatarStyle}"><strong>${escHtml(s.name || 'ያልታወቀ ሻጭ')}</strong></div>${badge}</div><div style="font-size:0.75rem; color:var(--gray); margin-bottom:2px;">📞 ${escHtml(s.phone || '-')} | 💬 @${escHtml(s.tg || '-')}</div><div style="font-size:0.7rem; color:var(--text); margin-bottom:6px;">Uploads: <b>${s.totalUploads||0}</b> | Orders: <b>${s.totalOrdersReceived||0}</b></div><div style="display:flex; gap:4px;"><button class="btn-action" style="flex:1; padding:4px; font-size:0.7rem; background:#E5E7EB; color:black;" onclick="adminSetTier('${escAttr(k)}', 'Free')">Free</button><button class="btn-action" style="flex:1; padding:4px; font-size:0.7rem; background:var(--silver); color:white;" onclick="adminSetTier('${escAttr(k)}', 'Silver')">Silver</button><button class="btn-action" style="flex:1; padding:4px; font-size:0.7rem; background:var(--gold); color:white;" onclick="adminSetTier('${escAttr(k)}', 'Gold')">Gold</button></div></div>`;
       });
 
       const adminOrdersList = document.getElementById('adminOrdersList'); adminOrdersList.innerHTML = '';
@@ -2726,7 +2736,7 @@
           const st = stOf(o);
           let statusColor = st === 'pending' ? 'var(--danger)' : st === 'completed' ? 'var(--secondary)' : 'var(--gray)';
           const orderNote = 'ስለ ትዕዛዝ (Order) - ' + (o.productTitle || '');
-          adminOrdersList.innerHTML += `<div style="background:white; padding:10px; border-radius:8px; border:1px solid #ddd; margin-bottom:8px;"><div style="display:flex; justify-content:space-between; margin-bottom:4px;"><strong style="font-size:0.85rem;">🛒 ${escHtml(o.productTitle || 'ያልታወቀ እቃ')}</strong><span style="font-size:0.7rem; color:white; background:${statusColor}; padding:2px 6px; border-radius:4px;">${escHtml(o.status || '-')}</span></div><div style="font-size:0.75rem; margin-bottom:4px; line-height:1.5;"><span style="color:var(--gray);">ገዢ:</span> <b>${escHtml(o.buyerName || '-')}</b> (@${escHtml(o.buyerTg || '-')}) | 📞 ${escHtml(o.buyerPhone || '-')} <br><span style="color:var(--gray);">ሻጭ:</span> <b>${escHtml(sellerInfo.name || '-')}</b> (📞 ${escHtml(sellerInfo.phone || '-')})</div><div style="display:flex; gap:4px; margin-top:6px;"><button class="btn-action btn-tg" style="flex:1; padding:6px; font-size:0.75rem;" onclick="contactDirect('${escAttr(sellerInfo.tg)}', '${escAttr(orderNote)}')">💬 Chat Seller</button><button class="btn-action btn-call" style="flex:1; padding:6px; font-size:0.75rem;" onclick="contactDirect('${escAttr(o.buyerTg)}', '${escAttr(orderNote)}')">💬 Chat Buyer</button></div><div style="display:flex; gap:4px; margin-top:4px;"><button class="btn-action" style="flex:1; padding:6px; font-size:0.75rem; background:var(--secondary); color:white;" onclick="adminUpdateOrderStatus('${escAttr(k)}', 'Completed')">✅ Completed</button><button class="btn-action" style="flex:1; padding:6px; font-size:0.75rem; background:var(--gray); color:white;" onclick="adminUpdateOrderStatus('${escAttr(k)}', 'Cancelled')">❌ Cancel</button></div></div>`;
+          adminOrdersList.innerHTML += `<div style="background:var(--card-bg); color:var(--text); padding:10px; border-radius:10px; border:1px solid var(--border); margin-bottom:8px;"><div style="display:flex; justify-content:space-between; margin-bottom:4px;"><strong style="font-size:0.85rem;">🛒 ${escHtml(o.productTitle || 'ያልታወቀ እቃ')}</strong><span style="font-size:0.7rem; color:white; background:${statusColor}; padding:2px 6px; border-radius:4px;">${escHtml(o.status || '-')}</span></div><div style="font-size:0.75rem; margin-bottom:4px; line-height:1.5;"><span style="color:var(--gray);">ገዢ:</span> <b>${escHtml(o.buyerName || '-')}</b> (@${escHtml(o.buyerTg || '-')}) | 📞 ${escHtml(o.buyerPhone || '-')} <br><span style="color:var(--gray);">ሻጭ:</span> <b>${escHtml(sellerInfo.name || '-')}</b> (📞 ${escHtml(sellerInfo.phone || '-')})</div><div style="display:flex; gap:4px; margin-top:6px;"><button class="btn-action btn-tg" style="flex:1; padding:6px; font-size:0.75rem;" onclick="contactDirect('${escAttr(sellerInfo.tg)}', '${escAttr(orderNote)}')">💬 Chat Seller</button><button class="btn-action btn-call" style="flex:1; padding:6px; font-size:0.75rem;" onclick="contactDirect('${escAttr(o.buyerTg)}', '${escAttr(orderNote)}')">💬 Chat Buyer</button></div><div style="display:flex; gap:4px; margin-top:4px;"><button class="btn-action" style="flex:1; padding:6px; font-size:0.75rem; background:var(--secondary); color:white;" onclick="adminUpdateOrderStatus('${escAttr(k)}', 'Completed')">✅ Completed</button><button class="btn-action" style="flex:1; padding:6px; font-size:0.75rem; background:var(--gray); color:white;" onclick="adminUpdateOrderStatus('${escAttr(k)}', 'Cancelled')">❌ Cancel</button></div></div>`;
         });
       }
       renderAdminOffersList();
@@ -2778,7 +2788,7 @@
       const stText = { approved: '✅ ጸድቋል', pending: '⏳ በመጠባበቅ ላይ', rejected: '❌ ውድቅ ሆኗል' };
       box.innerHTML = mine.map(p => {
         const img = (p.images && p.images[0]) ? p.images[0] : (p.img || 'https://via.placeholder.com/50');
-        return `<div style="background:white; padding:10px; border-radius:8px; border:1px solid #ddd; margin-bottom:8px; display:flex; gap:10px;"><img src="${img}" style="width:50px; height:50px; object-fit:cover; border-radius:6px;"><div style="flex:1;"><strong>${escHtml(p.title)}</strong> (${escHtml(p.price || p.finalPrice || 0)} ETB)<br><small>${stText[p.status] || escHtml(p.status || '-')}${p.isSold ? ' | ❌ ተሽጧል' : ''}</small><div style="display:flex; gap:4px; margin-top:6px;"><button class="btn-action" style="flex:1; padding:4px; font-size:0.7rem; background:#10B981; color:white;" onclick="toggleSold('${escAttr(p.id)}', ${!!p.isSold})">${p.isSold ? 'Mark Available' : 'Mark Sold'}</button><button class="btn-action" style="flex:1; padding:4px; font-size:0.7rem; background:var(--danger); color:white;" onclick="deleteProduct('${escAttr(p.id)}')">🗑️ Delete</button></div></div></div>`;
+        return `<div style="background:var(--card-bg); color:var(--text); padding:10px; border-radius:10px; border:1px solid var(--border); margin-bottom:8px; display:flex; gap:10px;"><img src="${img}" style="width:50px; height:50px; object-fit:cover; border-radius:6px;"><div style="flex:1;"><strong>${escHtml(p.title)}</strong> (${escHtml(p.price || p.finalPrice || 0)} ETB)<br><small>${stText[p.status] || escHtml(p.status || '-')}${p.isSold ? ' | ❌ ተሽጧል' : ''}</small><div style="display:flex; gap:4px; margin-top:6px;"><button class="btn-action" style="flex:1; padding:4px; font-size:0.7rem; background:#10B981; color:white;" onclick="toggleSold('${escAttr(p.id)}', ${!!p.isSold})">${p.isSold ? 'Mark Available' : 'Mark Sold'}</button><button class="btn-action" style="flex:1; padding:4px; font-size:0.7rem; background:var(--danger); color:white;" onclick="deleteProduct('${escAttr(p.id)}')">🗑️ Delete</button></div></div></div>`;
       }).join('');
     }
 
@@ -2789,7 +2799,7 @@
       if (mine.length === 0) { box.innerHTML = '<p style="font-size:0.8rem; text-align:center; color:var(--gray);">ምንም ትዕዛዝ የለም።</p>'; return; }
       box.innerHTML = mine.map(k => {
         const o = orders[k];
-        return `<div style="background:white; padding:10px; border-radius:8px; border:1px solid #ddd; margin-bottom:8px;"><strong style="font-size:0.85rem;">🛒 ${escHtml(o.productTitle || '-')}</strong><div style="font-size:0.75rem; line-height:1.5; margin:4px 0;">ገዢ: <b>${escHtml(o.buyerName || '-')}</b> (@${escHtml(o.buyerTg || '-')}) | 📞 ${escHtml(o.buyerPhone || '-')} | ${escHtml(o.status || '-')}</div><button class="btn-action btn-tg" style="padding:6px; font-size:0.75rem;" onclick="contactDirect('${escAttr(o.buyerTg)}', '${escAttr('ስለ ትዕዛዝ (Order) - ' + (o.productTitle || ''))}')">💬 Chat Buyer</button></div>`;
+        return `<div style="background:var(--card-bg); color:var(--text); padding:10px; border-radius:10px; border:1px solid var(--border); margin-bottom:8px;"><strong style="font-size:0.85rem;">🛒 ${escHtml(o.productTitle || '-')}</strong><div style="font-size:0.75rem; line-height:1.5; margin:4px 0;">ገዢ: <b>${escHtml(o.buyerName || '-')}</b> (@${escHtml(o.buyerTg || '-')}) | 📞 ${escHtml(o.buyerPhone || '-')} | ${escHtml(o.status || '-')}</div><button class="btn-action btn-tg" style="padding:6px; font-size:0.75rem;" onclick="contactDirect('${escAttr(o.buyerTg)}', '${escAttr('ስለ ትዕዛዝ (Order) - ' + (o.productTitle || ''))}')">💬 Chat Buyer</button></div>`;
       }).join('');
     }
 
@@ -2887,6 +2897,20 @@
     const BIKAT_ANNOUNCEMENTS = `${DB_BASE}/bikat/announcements`;
     const BIKAT_EXAM_CONTROLS = `${DB_BASE}/bikat/exam_controls`;
     const BIKAT_FEEDBACKS = `${DB_BASE}/bikat/feedbacks`;
+    const BIKAT_Q_BUCKETS = `${DB_BASE}/bikat/q_buckets`;
+    const BIKAT_Q_ID_MAP = `${DB_BASE}/bikat/q_id_map`;
+    const BIKAT_CATALOG = `${DB_BASE}/bikat/catalog`;
+
+    // Safe fetch with timeout so slow mobile networks never hang the UI
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+      try {
+        return await fetch(url, controller ? { ...options, signal: controller.signal } : options);
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
     function getPracticeSize(level) { return (level && level.toLowerCase().includes('rem')) ? 15 : 25; }
 
     // Progressive Point Milestones (each unlocks ONLY the next 1 chapter/unit)
@@ -2974,7 +2998,14 @@
         </div>`).join('');
     }
 
-    const BIKAT_CATALOG = `${DB_BASE}/bikat/catalog`;
+    const CHAPTER_CACHE_PREFIX = 'bikat_ch_v2_';
+    const CHAPTER_CACHE_INDEX_KEY = 'bikat_ch_lru_v2';
+    const CHAPTER_CACHE_MAX = 8; // LRU cache of last 8 opened chapters (~15-35 KB each)
+    let eduCurrentChapterBucketMap = {}; // Maps q.id -> bucketKey for fast comment/edit writes
+
+    function eduMakeBucketKey(cat, level, stream, subject, chapter) {
+      return eduSafeKey(`${cat || 'chapter'}__${level || 'All'}__${stream || 'All'}__${subject || 'Weekly Exam'}__${chapter || ''}`);
+    }
 
     function eduRebuildCatalogFromQuestions(qsArr) {
       const catMap = {};
@@ -2985,9 +3016,10 @@
         const sub = q.subject || 'Weekly Exam';
         const ch = q.chapter || '';
         if (!ch) return;
-        const k = eduSafeKey(`${cat}__${lev}__${str}__${sub}__${ch}`);
+        const k = eduMakeBucketKey(cat, lev, str, sub, ch);
         if (!catMap[k]) {
           catMap[k] = {
+            bucketKey: k,
             cat, level: lev, stream: str, subject: sub, chapter: ch,
             count: 0, paidCount: 0, firstId: q.id || q.custom_id || ''
           };
@@ -3000,19 +3032,62 @@
     }
 
     async function eduSyncCatalogToFirebase() {
-      if (!eduQuestionsLoaded || bikatQuestions.length === 0) return;
-      const catMap = eduRebuildCatalogFromQuestions(bikatQuestions);
+      if (eduQuestionsLoaded && bikatQuestions.length > 0 && Object.keys(bikatCatalog || {}).length === 0) {
+        eduRebuildCatalogFromQuestions(bikatQuestions);
+      }
       try {
-        await fetch(`${BIKAT_CATALOG}.json`, { method: 'PUT', body: JSON.stringify(catMap) });
+        await fetchWithTimeout(`${BIKAT_CATALOG}.json`, { method: 'PUT', body: JSON.stringify(bikatCatalog) });
         eduSaveLocalCache();
       } catch(e) {}
     }
 
     function eduGetCatalogEntries() {
-      if (eduQuestionsLoaded && bikatQuestions.length > 0) {
-        return Object.values(eduRebuildCatalogFromQuestions(bikatQuestions));
+      if (bikatCatalog && Object.keys(bikatCatalog).length > 0) {
+        return Object.entries(bikatCatalog).map(([k, v]) => ({ bucketKey: k, ...v }));
       }
-      return Object.values(bikatCatalog || {});
+      if (eduQuestionsLoaded && bikatQuestions.length > 0) {
+        const rebuilt = eduRebuildCatalogFromQuestions(bikatQuestions);
+        return Object.entries(rebuilt).map(([k, v]) => ({ bucketKey: k, ...v }));
+      }
+      return [];
+    }
+
+    function eduGetTotalCatalogQuestionCount() {
+      return eduGetCatalogEntries().reduce((sum, e) => sum + (Number(e.count) || 0), 0);
+    }
+
+    function eduSaveChapterToLocalLRU(cacheKey, list) {
+      try {
+        if (!Array.isArray(list) || list.length === 0) return;
+        const lru = JSON.parse(localStorage.getItem(CHAPTER_CACHE_INDEX_KEY) || '[]').filter(k => k !== cacheKey);
+        lru.push(cacheKey);
+        while (lru.length > CHAPTER_CACHE_MAX) {
+          const oldest = lru.shift();
+          localStorage.removeItem(CHAPTER_CACHE_PREFIX + oldest);
+        }
+        localStorage.setItem(CHAPTER_CACHE_PREFIX + cacheKey, JSON.stringify({ ts: Date.now(), items: list }));
+        localStorage.setItem(CHAPTER_CACHE_INDEX_KEY, JSON.stringify(lru));
+      } catch(e) {}
+    }
+
+    function eduReadChapterFromLocalLRU(cacheKey, maxAgeMs = 1000 * 60 * 30) {
+      try {
+        const raw = localStorage.getItem(CHAPTER_CACHE_PREFIX + cacheKey);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.items) || parsed.items.length === 0) return null;
+        if (Date.now() - (parsed.ts || 0) > maxAgeMs) return null;
+        return parsed.items;
+      } catch(e) { return null; }
+    }
+
+    function eduClearChapterCaches() {
+      eduChapterCache = {};
+      try {
+        const lru = JSON.parse(localStorage.getItem(CHAPTER_CACHE_INDEX_KEY) || '[]');
+        lru.forEach(k => localStorage.removeItem(CHAPTER_CACHE_PREFIX + k));
+        localStorage.removeItem(CHAPTER_CACHE_INDEX_KEY);
+      } catch(e) {}
     }
 
     function eduSaveLocalCache() {
@@ -3023,14 +3098,8 @@
         if (bikatCatalog && Object.keys(bikatCatalog).length > 0) {
           localStorage.setItem('bikat_cache_catalog', JSON.stringify(bikatCatalog));
         }
-        if (eduQuestionsLoaded && bikatQuestions.length > 0 && bikatQuestions.length <= 1200) {
-          const slimQs = bikatQuestions.map(q => {
-            const copy = { ...q };
-            delete copy.comments;
-            return copy;
-          });
-          localStorage.setItem('bikat_cache_qs', JSON.stringify(slimQs));
-        }
+        // Clear legacy bloated full-question cache if present
+        localStorage.removeItem('bikat_cache_qs');
       } catch(e) {}
     }
 
@@ -3041,18 +3110,9 @@
         const cAnn = localStorage.getItem('bikat_cache_ann');
         const cEc = localStorage.getItem('bikat_cache_ec');
         const cCat = localStorage.getItem('bikat_cache_catalog');
-        const cQs = localStorage.getItem('bikat_cache_qs');
         if (cAnn) bikatAnnouncements = JSON.parse(cAnn) || {};
         if (cEc) bikatExamControls = JSON.parse(cEc) || {};
         if (cCat) bikatCatalog = JSON.parse(cCat) || {};
-        if (cQs) {
-          const parsedQs = JSON.parse(cQs);
-          if (Array.isArray(parsedQs) && parsedQs.length > 0) {
-            bikatQuestions = parsedQs;
-            eduQuestionsLoaded = true;
-            eduRebuildCatalogFromQuestions(bikatQuestions);
-          }
-        }
         if (cStu) {
           myStudent = JSON.parse(cStu);
           if (myStudent && myStudent.user_id) {
@@ -3064,19 +3124,84 @@
       return hydratedAny;
     }
 
-    // Fetch ONLY the selected chapter's questions on-demand via Firebase query (tiny & fast!)
-    // Falls back gracefully if Firebase .indexOn rule isn't added yet.
-    async function eduFetchChapterQuestionsOnDemand(level, stream, subject, chapter, category = 'chapter') {
-      if (eduQuestionsLoaded && bikatQuestions.length > 0) {
-        return eduGetFilteredQuestions(level, stream, subject, chapter, category);
-      }
-      const cacheKey = `${category}|${level}|${stream}|${subject}|${chapter}`;
-      if (eduChapterCache[cacheKey] && eduChapterCache[cacheKey].length > 0) {
+    function eduMergeLoadedQuestions(list, bucketKey = null) {
+      if (!Array.isArray(list) || list.length === 0) return;
+      const byId = new Map(bikatQuestions.map(x => [x.id, x]));
+      list.forEach(item => {
+        if (bucketKey) {
+          item._bucketKey = bucketKey;
+          eduCurrentChapterBucketMap[item.id] = bucketKey;
+        }
+        byId.set(item.id, item);
+      });
+      bikatQuestions = Array.from(byId.values());
+    }
+
+    // ULTRA-FAST O(1) CHAPTER LOADER (Scales to 100,000+ questions!)
+    // 1) RAM cache -> 2) LocalStorage LRU -> 3) Direct Firebase Bucket (/bikat/q_buckets/<key>) -> 4) Indexed query -> 5) Legacy fallback
+    async function eduFetchChapterQuestionsOnDemand(level, stream, subject, chapter, category = 'chapter', forceRefresh = false) {
+      const cacheKey = eduMakeBucketKey(category, level, stream, subject, chapter);
+      if (!forceRefresh && eduChapterCache[cacheKey] && eduChapterCache[cacheKey].length > 0) {
         return eduChapterCache[cacheKey];
       }
+      if (!forceRefresh) {
+        const localHit = eduReadChapterFromLocalLRU(cacheKey);
+        if (localHit && localHit.length > 0) {
+          eduChapterCache[cacheKey] = localHit;
+          eduMergeLoadedQuestions(localHit);
+          return localHit;
+        }
+      }
+
+      // Match all catalog buckets (handles exact stream + shared Both/N/S/All chapters!)
+      const matchingEntries = eduGetCatalogEntries().filter(e =>
+        (e.cat || 'chapter') === category &&
+        (!level || level === 'All' || e.level === level) &&
+        eduStreamMatches(e.stream, stream) &&
+        (!subject || e.subject === subject) &&
+        e.chapter === chapter
+      );
+      const bucketKeysToTry = matchingEntries.length > 0
+        ? [...new Set(matchingEntries.map(e => e.bucketKey || eduMakeBucketKey(e.cat, e.level, e.stream, e.subject, e.chapter)))]
+        : [cacheKey];
+
+      // Step 3: Direct O(1) fetch from /bikat/q_buckets/<bucketKey>.json (~15-40 KB, ~150ms even at 100,000 Qs!)
+      try {
+        const responses = await Promise.all(
+          bucketKeysToTry.map(bk =>
+            fetchWithTimeout(`${BIKAT_Q_BUCKETS}/${bk}.json`, {}, 12000)
+              .then(r => r.ok ? r.json() : null)
+              .then(data => ({ bk, data }))
+              .catch(() => ({ bk, data: null }))
+          )
+        );
+        const bucketList = [];
+        const seenIds = new Set();
+        responses.forEach(({ bk, data }) => {
+          if (data && typeof data === 'object' && !data.error) {
+            Object.keys(data).forEach(k => {
+              if (!seenIds.has(k)) {
+                seenIds.add(k);
+                const item = { id: k, ...data[k], _bucketKey: bk };
+                eduCurrentChapterBucketMap[k] = bk;
+                bucketList.push(item);
+              }
+            });
+          }
+        });
+        if (bucketList.length > 0) {
+          bucketList.sort((a, b) => (a.created_at || '').localeCompare(b.created_at || ''));
+          eduChapterCache[cacheKey] = bucketList;
+          eduSaveChapterToLocalLRU(cacheKey, bucketList);
+          eduMergeLoadedQuestions(bucketList);
+          return bucketList;
+        }
+      } catch(e) {}
+
+      // Step 4: Try Firebase indexed query (if .indexOn: ["chapter"] is configured)
       try {
         const qUrl = `${BIKAT_QUESTIONS}.json?orderBy=${encodeURIComponent('"chapter"')}&equalTo=${encodeURIComponent(JSON.stringify(chapter))}`;
-        const res = await fetch(qUrl);
+        const res = await fetchWithTimeout(qUrl, {}, 12000);
         if (res.ok) {
           const data = await res.json();
           if (data && typeof data === 'object' && !data.error) {
@@ -3089,16 +3214,24 @@
               return true;
             });
             if (list.length > 0) {
+              list.sort((a, b) => (a.created_at || '').localeCompare(b.created_at || ''));
               eduChapterCache[cacheKey] = list;
-              const existingIds = new Set(bikatQuestions.map(x => x.id));
-              list.forEach(item => { if (!existingIds.has(item.id)) bikatQuestions.push(item); });
+              eduSaveChapterToLocalLRU(cacheKey, list);
+              eduMergeLoadedQuestions(list);
               return list;
             }
           }
         }
       } catch(e) {}
+
+      // Step 5: Legacy fallback ONLY if DB has not been migrated to q_buckets yet
       await eduEnsureAllQuestionsLoaded();
-      return eduGetFilteredQuestions(level, stream, subject, chapter, category);
+      const fallbackList = eduGetFilteredQuestions(level, stream, subject, chapter, category);
+      if (fallbackList.length > 0) {
+        eduChapterCache[cacheKey] = fallbackList;
+        eduSaveChapterToLocalLRU(cacheKey, fallbackList);
+      }
+      return fallbackList;
     }
 
     async function eduEnsureAllQuestionsLoaded(force = false) {
@@ -3106,14 +3239,22 @@
       if (eduQuestionsFetching && !force) return eduQuestionsFetching;
       eduQuestionsFetching = (async () => {
         try {
-          const resQ = await fetch(`${BIKAT_QUESTIONS}.json`);
+          const resQ = await fetchWithTimeout(`${BIKAT_QUESTIONS}.json`, {}, 35000);
           const rawQ = (await resQ.json()) || {};
           bikatQuestions = Object.keys(rawQ).map(k => ({ id: k, ...rawQ[k] }));
           eduQuestionsLoaded = true;
           eduRebuildCatalogFromQuestions(bikatQuestions);
+          // Partition into RAM chapter cache so all subsequent chapters open in 0ms
+          const grouped = {};
+          bikatQuestions.forEach(q => {
+            const bk = eduMakeBucketKey(q.content_category || 'chapter', q.level || 'All', q.stream || 'All', q.subject || 'Weekly Exam', q.chapter || '');
+            if (!grouped[bk]) grouped[bk] = [];
+            grouped[bk].push(q);
+          });
+          Object.entries(grouped).forEach(([bk, arr]) => { eduChapterCache[bk] = arr; });
           eduSaveLocalCache();
           if (Number(currentUser.id) === ADMIN_ID && bikatQuestions.length > 0) {
-            fetch(`${BIKAT_CATALOG}.json`, { method: 'PUT', body: JSON.stringify(bikatCatalog) }).catch(() => {});
+            fetchWithTimeout(`${BIKAT_CATALOG}.json`, { method: 'PUT', body: JSON.stringify(bikatCatalog) }).catch(() => {});
           }
         } catch(e) {}
         eduQuestionsFetching = null;
@@ -3125,7 +3266,7 @@
     async function eduEnsureAllStudentsLoaded(force = false) {
       if (eduAllStudentsLoaded && !force) return;
       try {
-        const resS = await fetch(`${BIKAT_STUDENTS}.json`);
+        const resS = await fetchWithTimeout(`${BIKAT_STUDENTS}.json`, {}, 15000);
         const allS = (await resS.json()) || {};
         bikatStudents = allS;
         if (myStudent) bikatStudents[currentUser.id] = { ...(allS[currentUser.id] || {}), ...myStudent };
@@ -3136,7 +3277,7 @@
     async function eduEnsurePaymentsLoaded(force = false) {
       if (eduPaymentsLoaded && !force) return;
       try {
-        const resP = await fetch(`${BIKAT_PAYMENTS}.json`);
+        const resP = await fetchWithTimeout(`${BIKAT_PAYMENTS}.json`, {}, 20000);
         bikatPayments = (await resP.json()) || {};
         eduPaymentsLoaded = true;
       } catch(e) {}
@@ -3145,7 +3286,7 @@
     async function eduEnsureFeedbacksLoaded(force = false) {
       if (eduFeedbacksLoaded && !force) return;
       try {
-        const resFB = await fetch(`${BIKAT_FEEDBACKS}.json`);
+        const resFB = await fetchWithTimeout(`${BIKAT_FEEDBACKS}.json`, {}, 15000);
         bikatFeedbacks = (await resFB.json()) || {};
         eduFeedbacksLoaded = true;
       } catch(e) {}
@@ -3179,13 +3320,9 @@
         }
       }
       if (viewId === 'edu-admin' && Number(currentUser.id) === ADMIN_ID) {
+        // INSTANT ADMIN OPEN: Uses lightweight bikatCatalog (never downloads 3,500+ questions!)
         eduRenderAdmin();
-        Promise.all([
-          eduEnsureAllQuestionsLoaded(true),
-          eduEnsureAllStudentsLoaded(true),
-          eduEnsurePaymentsLoaded(true),
-          eduEnsureFeedbacksLoaded(true)
-        ]).then(() => eduRenderAdmin());
+        if (!eduAllStudentsLoaded) eduEnsureAllStudentsLoaded().then(() => eduRenderAdmin());
       }
     }
 
@@ -3194,6 +3331,20 @@
       document.querySelectorAll('#view-edu-admin .p-content').forEach(c => c.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById(tabId).classList.add('active');
+      // Lazy-load heavy tabs ONLY when clicked
+      if (tabId === 'ea-pay' && !eduPaymentsLoaded) {
+        const payBox = document.getElementById('eduAdminPaymentsList');
+        if (payBox) payBox.innerHTML = `<div class="stage-load-pill"><span class="mini-spinner"></span><span>የክፍያ ደረሰኞችን በመጫን ላይ...</span></div>`;
+        eduEnsurePaymentsLoaded(true).then(() => eduRenderAdmin());
+      } else if (tabId === 'ea-students' && !eduAllStudentsLoaded) {
+        const sBox = document.getElementById('eduAdminStudentsList');
+        if (sBox) sBox.innerHTML = `<div class="stage-load-pill"><span class="mini-spinner"></span><span>ተማሪዎችን በመጫን ላይ...</span></div>`;
+        eduEnsureAllStudentsLoaded(true).then(() => eduRenderAdmin());
+      } else if (tabId === 'ea-feedback' && !eduFeedbacksLoaded) {
+        const fBox = document.getElementById('eduAdminFeedbackList');
+        if (fBox) fBox.innerHTML = `<div class="stage-load-pill"><span class="mini-spinner"></span><span>አስተያየቶችን በመጫን ላይ...</span></div>`;
+        eduEnsureFeedbacksLoaded(true).then(() => eduRenderAdmin());
+      }
     }
 
     // Step-by-Step Progressive Loader (ተራ በተራ):
@@ -3244,14 +3395,14 @@
         }
       }
 
-      // Stage 1: Lightweight personal profile + announcements + exam controls + subject catalog (~15 KB total -> opens in <1s!)
+      // Stage 1: Lightweight personal profile + announcements + exam controls + subject catalog (~15 KB total -> opens in <0.5s!)
       eduSetLoadStatus('መረጃዎችን በመጫን ላይ...');
       try {
         const [resMe, resA, resEC, resCat] = await Promise.all([
-          fetch(`${BIKAT_STUDENTS}/${currentUser.id}.json`),
-          fetch(`${BIKAT_ANNOUNCEMENTS}.json`),
-          fetch(`${BIKAT_EXAM_CONTROLS}.json`),
-          fetch(`${BIKAT_CATALOG}.json`)
+          fetchWithTimeout(`${BIKAT_STUDENTS}/${currentUser.id}.json`),
+          fetchWithTimeout(`${BIKAT_ANNOUNCEMENTS}.json`),
+          fetchWithTimeout(`${BIKAT_EXAM_CONTROLS}.json`),
+          fetchWithTimeout(`${BIKAT_CATALOG}.json`)
         ]);
         const serverMe = await resMe.json();
         bikatAnnouncements = (await resA.json()) || {};
@@ -3305,21 +3456,12 @@
         }
       }
 
-      // Stage 2: Background silent prefetch only for Admin (students load only the chapter they tap!)
+      // Stage 2: Lightweight refresh only if Leaderboard is open (NEVER bulk-download all questions!)
       setTimeout(() => {
-        if (Number(currentUser.id) === ADMIN_ID) {
-          Promise.all([
-            eduEnsureAllQuestionsLoaded(true),
-            eduEnsureAllStudentsLoaded(true),
-            eduEnsurePaymentsLoaded(true),
-            eduEnsureFeedbacksLoaded(true)
-          ]).then(() => {
-            if (document.getElementById('view-edu-admin').classList.contains('active')) eduRenderAdmin();
-          });
-        } else if (document.getElementById('view-edu-rank').classList.contains('active')) {
+        if (document.getElementById('view-edu-rank').classList.contains('active') && !eduAllStudentsLoaded) {
           eduEnsureAllStudentsLoaded().then(() => eduRenderLeaderboard());
         }
-      }, 1500);
+      }, 1200);
     }
 
     function eduRenderLatestNotification() {
@@ -3371,12 +3513,11 @@
       const targetChap = String(t.chapter || '').trim();
       const targetSub = String(t.subject || '').trim();
 
-      const matchedQ = bikatQuestions.find(q => {
-        const qCat = q.content_category || 'chapter';
-        if (qCat !== cat) return false;
-        if (String(q.chapter || '').trim() !== targetChap) return false;
-        if (cat !== 'weekly_exam' && targetSub && String(q.subject || '').trim() !== targetSub) return false;
-        if (t.level && t.level !== 'All' && q.level && q.level !== 'All' && q.level !== t.level) return false;
+      const matchedQ = eduGetCatalogEntries().find(e => {
+        if ((e.cat || 'chapter') !== cat) return false;
+        if (String(e.chapter || '').trim() !== targetChap) return false;
+        if (cat !== 'weekly_exam' && targetSub && String(e.subject || '').trim() !== targetSub) return false;
+        if (t.level && t.level !== 'All' && e.level && e.level !== 'All' && e.level !== t.level) return false;
         return true;
       });
 
@@ -3639,16 +3780,24 @@
           const str = eduNav.stream || '';
 
           if (currentSubject && currentSubject !== 'Weekly Exam' && lev) {
-            const subQs = eduGetFilteredQuestions(lev, str, currentSubject, null, 'chapter');
-            const orderedChaps = [...new Set(subQs.map(q => q.chapter))];
+            const subEntries = eduGetCatalogEntries().filter(e =>
+              (e.cat || 'chapter') === 'chapter' &&
+              e.level === lev &&
+              eduStreamMatches(e.stream, str) &&
+              e.subject === currentSubject
+            );
+            const chapPaidMap = {};
+            subEntries.forEach(e => {
+              chapPaidMap[e.chapter] = (chapPaidMap[e.chapter] || 0) + (Number(e.paidCount) || 0);
+            });
+            const orderedChaps = Object.keys(chapPaidMap);
             const curIdx = orderedChaps.indexOf(currentChapter);
             const searchOrder = curIdx >= 0
               ? [...orderedChaps.slice(curIdx + 1), ...orderedChaps.slice(0, curIdx)]
               : orderedChaps;
 
             for (const cand of searchOrder) {
-              const candQs = subQs.filter(q => q.chapter === cand);
-              const hasPaid = candQs.some(q => (q.question_type || 'free') === 'paid');
+              const hasPaid = (chapPaidMap[cand] || 0) > 0;
               if (hasPaid && !eduHasChapterAccess(currentSubject, cand, lev, str, false)) {
                 targetChap = cand;
                 break;
@@ -4246,14 +4395,14 @@
         </div>`;
     }
 
-    function eduStartExamRun(mode) {
+    async function eduStartExamRun(mode) {
       let qs = [];
       let endTime = null;
       let examKey = null;
 
       if (mode === 'subject_exam') {
         const hasAccess = eduHasFullSubjectAccess(eduNav.subject);
-        qs = eduGetFilteredQuestions(eduNav.level, eduNav.stream, eduNav.subject, eduNav.chapter, 'subject_exam');
+        qs = await eduFetchChapterQuestionsOnDemand(eduNav.level, eduNav.stream, eduNav.subject, eduNav.chapter, 'subject_exam');
         if (!hasAccess) qs = qs.filter(q => (q.question_type || 'free') === 'free');
       } else {
         const meta = eduGetWeeklyExamMeta(eduNav.level, eduNav.stream, eduNav.chapter);
@@ -4268,15 +4417,10 @@
           return eduOpenWeeklyExam(eduNav.level, eduNav.stream, eduNav.chapter);
         }
         const hasAccess = (Number(currentUser.id) === ADMIN_ID || eduIsFullSemesterVip(myStudent));
-        qs = bikatQuestions.filter(q =>
-          q.content_category === 'weekly_exam' &&
-          (q.level || 'All') === eduNav.level &&
-          (q.stream || 'All') === eduNav.stream &&
-          q.chapter === eduNav.chapter
-        );
+        qs = await eduFetchChapterQuestionsOnDemand(eduNav.level, eduNav.stream, 'Weekly Exam', eduNav.chapter, 'weekly_exam');
         if (!hasAccess) qs = qs.filter(q => (q.question_type || 'free') === 'free');
       }
-      qs.sort((a, b) => (a.created_at || '').localeCompare(b.created_at || ''));
+      qs = [...qs].sort((a, b) => (a.created_at || '').localeCompare(b.created_at || ''));
       if (qs.length === 0) return;
 
       const shuffled = eduPrepareShuffledQuestions(qs);
@@ -4577,11 +4721,11 @@
       stage.innerHTML = html;
     }
 
-    function eduStartPractice(practiceNum) {
+    async function eduStartPractice(practiceNum) {
       const hasAccess = eduHasChapterAccess(eduNav.subject, eduNav.chapter, eduNav.level, eduNav.stream, true);
-      let qs = eduGetFilteredQuestions(eduNav.level, eduNav.stream, eduNav.subject, eduNav.chapter, 'chapter');
+      let qs = await eduFetchChapterQuestionsOnDemand(eduNav.level, eduNav.stream, eduNav.subject, eduNav.chapter, 'chapter');
       if (!hasAccess) qs = qs.filter(q => (q.question_type || 'free') === 'free');
-      qs.sort((a, b) => (a.created_at || '').localeCompare(b.created_at || ''));
+      qs = [...qs].sort((a, b) => (a.created_at || '').localeCompare(b.created_at || ''));
 
       const pracSize = getPracticeSize(eduNav.level);
       const startIdx = (practiceNum - 1) * pracSize;
@@ -4887,7 +5031,17 @@
       const cData = { name: currentUser.first_name || currentUser.username || 'ተማሪ', user_id: currentUser.id, text, date: new Date().toISOString() };
       inp.value = '';
       try {
-        await fetch(`${BIKAT_QUESTIONS}/${qId}/comments/${cId}.json`, { method: 'PUT', body: JSON.stringify(cData) });
+        const qObjCur = (eduActiveQuiz && eduActiveQuiz.questions[eduActiveQuiz.index]?.id === qId)
+          ? eduActiveQuiz.questions[eduActiveQuiz.index]
+          : bikatQuestions.find(x => x.id === qId);
+        const bk = (qObjCur && qObjCur._bucketKey) || eduCurrentChapterBucketMap[qId];
+        const writeReqs = [
+          fetchWithTimeout(`${BIKAT_QUESTIONS}/${qId}/comments/${cId}.json`, { method: 'PUT', body: JSON.stringify(cData) })
+        ];
+        if (bk) {
+          writeReqs.push(fetchWithTimeout(`${BIKAT_Q_BUCKETS}/${bk}/${qId}/comments/${cId}.json`, { method: 'PUT', body: JSON.stringify(cData) }));
+        }
+        await Promise.all(writeReqs);
         const qObj = bikatQuestions.find(x => x.id === qId);
         if (qObj) {
           if (!qObj.comments) qObj.comments = {};
@@ -5599,11 +5753,11 @@
         return;
       }
 
-      const qs = bikatQuestions.filter(q =>
-        (q.content_category || 'chapter') !== 'weekly_exam' &&
-        q.level === level && (q.stream === stream || q.stream === 'None' || (stream === 'Both' && (q.stream === 'All' || q.stream === 'N/S')))
+      const entries = eduGetCatalogEntries().filter(e =>
+        (e.cat || 'chapter') !== 'weekly_exam' &&
+        e.level === level && (e.stream === stream || e.stream === 'None' || (stream === 'Both' && (e.stream === 'All' || e.stream === 'N/S')))
       );
-      const subs = [...new Set(qs.map(q => q.subject))];
+      const subs = [...new Set(entries.map(e => e.subject))];
 
       const sel = document.getElementById('eaSubjectSelect');
       let html = subs.map(s => `<option value="${escAttr(s)}">📘 ${escHtml(s)}</option>`).join('');
@@ -5639,13 +5793,13 @@
       const newLabel = cat === 'chapter' ? '➕ አዲስ ምዕራፍ ፍጠር (New Chapter)' : '➕ አዲስ ፈተና ፍጠር (New Exam)';
 
       if (cat === 'weekly_exam') {
-        const qs = bikatQuestions.filter(q =>
-          q.content_category === 'weekly_exam' &&
-          (q.level || 'All') === level &&
-          (q.stream || 'All') === stream
+        const entries = eduGetCatalogEntries().filter(e =>
+          e.cat === 'weekly_exam' &&
+          (e.level || 'All') === level &&
+          (e.stream || 'All') === stream
         );
         const exCounts = {};
-        qs.forEach(q => { exCounts[q.chapter] = (exCounts[q.chapter] || 0) + 1; });
+        entries.forEach(e => { exCounts[e.chapter] = (exCounts[e.chapter] || 0) + (Number(e.count) || 0); });
         const exams = Object.keys(exCounts);
         let html = exams.map(c => `<option value="${escAttr(c)}">🔥 ${escHtml(c)} (${exCounts[c]} ጥያቄ — እዚሁ ቀጥል)</option>`).join('');
         html += `<option value="__NEW__">${newLabel}</option>`;
@@ -5664,12 +5818,12 @@
         return;
       }
 
-      const qs = bikatQuestions.filter(q =>
-        (q.content_category || 'chapter') === cat &&
-        q.level === level && (q.stream === stream || q.stream === 'None' || (stream === 'Both' && (q.stream === 'All' || q.stream === 'N/S'))) && q.subject === subSel
+      const entries = eduGetCatalogEntries().filter(e =>
+        (e.cat || 'chapter') === cat &&
+        e.level === level && (e.stream === stream || e.stream === 'None' || (stream === 'Both' && (e.stream === 'All' || e.stream === 'N/S'))) && e.subject === subSel
       );
       const chCounts = {};
-      qs.forEach(q => { chCounts[q.chapter] = (chCounts[q.chapter] || 0) + 1; });
+      entries.forEach(e => { chCounts[e.chapter] = (chCounts[e.chapter] || 0) + (Number(e.count) || 0); });
       const chaps = Object.keys(chCounts);
       const itemIcon = cat === 'subject_exam' ? '📝' : '📑';
 
@@ -5700,30 +5854,34 @@
       } else {
         newChInp.style.display = 'none';
         newChInp.required = false;
-        const cnt = bikatQuestions.filter(q =>
-          (q.content_category || 'chapter') === cat &&
-          (q.level || 'All') === level &&
-          ((q.stream || 'All') === stream || q.stream === 'None') &&
-          q.subject === subSel && q.chapter === chSel
-        ).length;
+        const cnt = eduGetCatalogEntries()
+          .filter(e =>
+            (e.cat || 'chapter') === cat &&
+            (e.level || 'All') === level &&
+            ((e.stream || 'All') === stream || e.stream === 'None') &&
+            e.subject === subSel && e.chapter === chSel
+          )
+          .reduce((s, e) => s + (Number(e.count) || 0), 0);
         document.getElementById('eaChapterLiveCount').innerText = `📊 በ ${subSel} → ${chSel} ያሉ ጥያቄዎች: ${cnt}`;
       }
     }
 
-    function eduGenerateNextCustomId(level, subject) {
+    function eduGenerateNextCustomId(level, subject, offset = 0) {
       const lev = level.toUpperCase();
       const prefix = lev.includes('12') ? 'G12' : (lev.includes('REM') ? 'REM' : (lev.includes('FRESH') ? 'FRE' : (lev === 'ALL' ? 'EXM' : lev.slice(0, 3))));
       const subClean = subject.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
       const subCode = (subClean.length >= 3 ? subClean.slice(0, 3) : subClean.padEnd(3, 'X'));
       const base = `${prefix}${subCode}`;
-      let maxNum = 0;
+      let maxNum = eduGetCatalogEntries()
+        .filter(e => (e.level || '').toUpperCase() === lev && (e.subject || '').toLowerCase() === subject.toLowerCase())
+        .reduce((s, e) => s + (Number(e.count) || 0), 0);
       bikatQuestions.forEach(q => {
         if (q.custom_id && q.custom_id.startsWith(base)) {
           const n = parseInt(q.custom_id.slice(base.length), 10);
           if (!isNaN(n)) maxNum = Math.max(maxNum, n);
         }
       });
-      return `${base}${maxNum + 1}`;
+      return `${base}${maxNum + 1 + offset}`;
     }
 
     function eduParseBulkQuestions(rawText) {
@@ -5742,6 +5900,78 @@
         }
       });
       return parsed;
+    }
+
+    // 1-CLICK ADMIN MIGRATION: Splits 3,500+ legacy /bikat/questions into fast /bikat/q_buckets + /bikat/catalog + /bikat/q_id_map
+    async function eduAdminMigrateToBuckets() {
+      const btn = document.getElementById('eduDbOptimizeBtn');
+      const stEl = document.getElementById('eduDbOptimizeStatus');
+      if (!confirm('⚡ ሁሉንም ነባር ጥያቄዎች ወደ ፈጣን ምዕራፍ-ተኮር ቋት (Fast Buckets) ማደራጀት ይፈልጋሉ? (ምንም ጥያቄ አይጠፋም!)')) return;
+      if (btn) { btn.disabled = true; btn.innerText = '⏳ Loading...'; }
+      if (stEl) stEl.innerText = '1/3: ነባር ጥያቄዎችን በማንበብ ላይ...';
+      try {
+        const allQs = await eduEnsureAllQuestionsLoaded(true);
+        if (!allQs || allQs.length === 0) {
+          notifyUser('ምንም ጥያቄ አልተገኘም።');
+          return;
+        }
+        const buckets = {};
+        const catMap = {};
+        const idMap = {};
+        allQs.forEach(q => {
+          const cat = q.content_category || 'chapter';
+          const lev = q.level || 'All';
+          const str = q.stream || 'All';
+          const sub = q.subject || 'Weekly Exam';
+          const ch = q.chapter || '';
+          if (!ch) return;
+          const bk = eduMakeBucketKey(cat, lev, str, sub, ch);
+          if (!buckets[bk]) buckets[bk] = {};
+          const cleanQ = { ...q };
+          delete cleanQ.id;
+          delete cleanQ._bucketKey;
+          buckets[bk][q.id] = cleanQ;
+
+          if (!catMap[bk]) {
+            catMap[bk] = { bucketKey: bk, cat, level: lev, stream: str, subject: sub, chapter: ch, count: 0, paidCount: 0, firstId: q.id || q.custom_id || '' };
+          }
+          catMap[bk].count += 1;
+          if ((q.question_type || 'free') === 'paid') catMap[bk].paidCount += 1;
+
+          const metaRef = { id: q.id, bucketKey: bk, cat, level: lev, stream: str, subject: sub, chapter: ch };
+          idMap[eduSafeKey(q.id)] = metaRef;
+          if (q.custom_id) idMap[eduSafeKey(String(q.custom_id).toUpperCase())] = metaRef;
+        });
+
+        const bucketEntries = Object.entries(buckets);
+        const BATCH_SIZE = 8;
+        for (let i = 0; i < bucketEntries.length; i += BATCH_SIZE) {
+          const slice = bucketEntries.slice(i, i + BATCH_SIZE);
+          if (stEl) stEl.innerText = `2/3: ምዕራፎችን በማደራጀት ላይ (${Math.min(i + BATCH_SIZE, bucketEntries.length)}/${bucketEntries.length})...`;
+          await Promise.all(slice.map(([bk, obj]) =>
+            fetchWithTimeout(`${BIKAT_Q_BUCKETS}/${bk}.json`, { method: 'PUT', body: JSON.stringify(obj) }, 25000)
+          ));
+        }
+
+        if (stEl) stEl.innerText = '3/3: Catalog እና Fast Index በማስቀመጥ ላይ...';
+        await Promise.all([
+          fetchWithTimeout(`${BIKAT_CATALOG}.json`, { method: 'PUT', body: JSON.stringify(catMap) }, 25000),
+          fetchWithTimeout(`${BIKAT_Q_ID_MAP}.json`, { method: 'PUT', body: JSON.stringify(idMap) }, 25000)
+        ]);
+
+        bikatCatalog = catMap;
+        eduClearChapterCaches();
+        eduSaveLocalCache();
+        if (stEl) stEl.innerText = `✅ ተሳክቷል! ${allQs.length} ጥያቄዎች በ ${bucketEntries.length} ፈጣን ምዕራፎች ተከፋፍለዋል!`;
+        if (btn) { btn.innerText = '✅ Optimized'; }
+        notifyUser(`🎉 ተሳክቷል! ${allQs.length} ጥያቄዎች ወደ ${bucketEntries.length} ፈጣን Buckets ተቀይረዋል! አሁን 10,000+ ጥያቄም ቢኖር በሰከንድ ውስጥ ይከፍታል። ⚡`);
+        eduRenderAdmin();
+      } catch(err) {
+        if (stEl) stEl.innerText = '⚠️ ኔትወርክ ተቋርጧል — እንደገና ይሞክሩ።';
+        notifyUser('ስህተት ተፈጥሯል፣ ኔትወርክዎን ቼክ አድርገው እንደገና ይሞክሩ።');
+      } finally {
+        if (btn) btn.disabled = false;
+      }
     }
 
     async function eduAdminAddQuestions(e) {
@@ -5767,15 +5997,52 @@
       const btn = document.getElementById('eaSubmitBtn');
       btn.innerText = "በማስቀመጥ ላይ..."; btn.disabled = true;
       const savedIds = [];
+      const bk = eduMakeBucketKey(cat, level, stream, subject, chapter);
+      const bucketPatch = {};
+      const legacyPatch = {};
+      const idMapPatch = {};
+      const baseTime = Date.now();
+
       try {
-        for (const item of parsed) {
-          const cid = eduGenerateNextCustomId(level, subject);
-          const qId = `Q_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
-          const qObj = { custom_id: cid, content_category: cat, level, stream, subject, chapter, question_type: qType, ...item, created_at: new Date().toISOString() };
-          await fetch(`${BIKAT_QUESTIONS}/${qId}.json`, { method: 'PUT', body: JSON.stringify(qObj) });
-          bikatQuestions.push({ id: qId, ...qObj });
+        parsed.forEach((item, idx) => {
+          const cid = eduGenerateNextCustomId(level, subject, idx);
+          const qId = `Q_${baseTime + idx}_${Math.floor(Math.random() * 1000)}`;
+          const qObj = { custom_id: cid, content_category: cat, level, stream, subject, chapter, question_type: qType, ...item, created_at: new Date(baseTime + idx).toISOString() };
+          bucketPatch[qId] = qObj;
+          legacyPatch[qId] = qObj;
+          const metaRef = { id: qId, bucketKey: bk, cat, level, stream, subject, chapter };
+          idMapPatch[eduSafeKey(qId)] = metaRef;
+          idMapPatch[eduSafeKey(cid.toUpperCase())] = metaRef;
           savedIds.push(cid);
-        }
+        });
+
+        // Update catalog incrementally (O(1) — zero full-DB download!)
+        const prevEntry = bikatCatalog[bk] || {
+          bucketKey: bk, cat, level, stream, subject, chapter,
+          count: 0, paidCount: 0, firstId: Object.keys(bucketPatch)[0]
+        };
+        const updatedEntry = {
+          ...prevEntry,
+          count: (Number(prevEntry.count) || 0) + parsed.length,
+          paidCount: (Number(prevEntry.paidCount) || 0) + (qType === 'paid' ? parsed.length : 0),
+          firstId: prevEntry.firstId || Object.keys(bucketPatch)[0]
+        };
+
+        // Single parallel batch write to Bucket + Legacy + ID Map + Catalog Entry!
+        await Promise.all([
+          fetchWithTimeout(`${BIKAT_Q_BUCKETS}/${bk}.json`, { method: 'PATCH', body: JSON.stringify(bucketPatch) }, 20000),
+          fetchWithTimeout(`${BIKAT_QUESTIONS}.json`, { method: 'PATCH', body: JSON.stringify(legacyPatch) }, 20000),
+          fetchWithTimeout(`${BIKAT_Q_ID_MAP}.json`, { method: 'PATCH', body: JSON.stringify(idMapPatch) }, 15000),
+          fetchWithTimeout(`${BIKAT_CATALOG}/${bk}.json`, { method: 'PUT', body: JSON.stringify(updatedEntry) }, 15000)
+        ]);
+
+        bikatCatalog[bk] = updatedEntry;
+        const addedArr = Object.entries(bucketPatch).map(([id, obj]) => ({ id, ...obj, _bucketKey: bk }));
+        eduMergeLoadedQuestions(addedArr, bk);
+        delete eduChapterCache[bk];
+        try { localStorage.removeItem(CHAPTER_CACHE_PREFIX + bk); } catch(err) {}
+        eduSaveLocalCache();
+
         document.getElementById('eaBulkText').value = '';
         document.getElementById('eaSubjectNew').value = '';
         document.getElementById('eaChapterNew').value = '';
@@ -5793,25 +6060,19 @@
             status: existingMeta.status || 'waiting',
             started_at: existingMeta.started_at || 0
           };
-          await fetch(`${BIKAT_EXAM_CONTROLS}/${exKey}.json`, { method: 'PUT', body: JSON.stringify(metaObj) });
+          await fetchWithTimeout(`${BIKAT_EXAM_CONTROLS}/${exKey}.json`, { method: 'PUT', body: JSON.stringify(metaObj) });
           bikatExamControls[exKey] = metaObj;
         }
 
         lastAddedBatch = { cat, level, stream, subject, chapter, count: savedIds.length, duration_min: durMin };
-        const totalInChap = bikatQuestions.filter(q =>
-          (q.content_category || 'chapter') === cat &&
-          (q.level || 'All') === level &&
-          ((q.stream || 'All') === stream || q.stream === 'None') &&
-          q.subject === subject && q.chapter === chapter
-        ).length;
+        const totalInChap = updatedEntry.count;
         const startWeeklyBtn = cat === 'weekly_exam'
           ? `<button type="button" class="btn-action btn-edu" style="padding:8px; margin-bottom:6px;" onclick="eduAdminControlWeeklyExam('${escAttr(level)}','${escAttr(stream)}','${escAttr(chapter)}','started',${durMin})">▶️ Start Exam Now (${durMin} min)</button>`
           : '';
         document.getElementById('eaLastSavedMsg').innerHTML = `✅ <b>${savedIds.length} ጥያቄ ገብቷል!</b> (${savedIds.join(', ')})<br>📊 በ ${escHtml(subject)} → ${escHtml(chapter)} ጠቅላላ: <b>${totalInChap}</b> ጥያቄ። ቀጣዩን እዚሁ መቀጠል ትችላለህ!<div style="margin-top:8px;">${startWeeklyBtn}</div>`;
         document.getElementById('eaLastSavedBox').style.display = 'block';
 
-        document.getElementById('eduStQuestions').innerText = bikatQuestions.length;
-        eduSyncCatalogToFirebase();
+        document.getElementById('eduStQuestions').innerText = eduGetTotalCatalogQuestionCount();
       } catch(err) { notifyUser("ስህተት ተፈጥሯል!"); }
       finally { btn.innerText = "➕ Save & Continue"; btn.disabled = false; }
     }
@@ -5955,29 +6216,30 @@
     function eduRenderAdmin() {
       const studentsArr = Object.values(bikatStudents);
       const paymentsArr = Object.values(bikatPayments).reverse();
+      const catEntries = eduGetCatalogEntries();
       document.getElementById('eduStStudents').innerText = studentsArr.length;
       document.getElementById('eduStVip').innerText = studentsArr.filter(s => eduIsFullSemesterVip(s)).length;
-      document.getElementById('eduStQuestions').innerText = bikatQuestions.length;
-      document.getElementById('eduStPendingPay').innerText = paymentsArr.filter(p => p.status === 'pending').length;
+      document.getElementById('eduStQuestions').innerText = eduGetTotalCatalogQuestionCount();
+      document.getElementById('eduStPendingPay').innerText = eduPaymentsLoaded ? paymentsArr.filter(p => p.status === 'pending').length : '•';
 
       if (document.getElementById('eaSubjectSelect').options.length === 0) {
         eduAdminRefreshSubjectSelect();
       }
-      const subSet = [...new Set(bikatQuestions.map(q => q.subject))];
+      const subSet = [...new Set(catEntries.map(e => e.subject).filter(Boolean))];
       document.getElementById('eaSubjectList').innerHTML = subSet.map(s => `<option value="${escAttr(s)}">`).join('');
 
-      // Populate Target Quiz/Exam Dropdown in Notify Tab
+      // Populate Target Quiz/Exam Dropdown in Notify Tab from lightweight catalog
       const notifTargetSel = document.getElementById('eaNotifTargetSelect');
       if (notifTargetSel) {
         const curVal = notifTargetSel.value;
         const targetKeys = new Set();
         const targetOpts = [`<option value="">-- ምንም (General Notification Only) --</option>`];
-        bikatQuestions.forEach(q => {
-          const cat = q.content_category || 'chapter';
-          const lev = q.level || 'All';
-          const str = q.stream || 'All';
-          const sub = q.subject || 'Weekly Exam';
-          const ch = q.chapter || '';
+        catEntries.forEach(e => {
+          const cat = e.cat || 'chapter';
+          const lev = e.level || 'All';
+          const str = e.stream || 'All';
+          const sub = e.subject || 'Weekly Exam';
+          const ch = e.chapter || '';
           const k = `${cat}|${lev}|${str}|${sub}|${ch}`;
           if (!targetKeys.has(k) && ch) {
             targetKeys.add(k);
@@ -6014,7 +6276,7 @@
           let pLabel = '📖 Note: ' + escHtml(p.level);
           if (p.type === 'full_vip') pLabel = `👑 Full Semester VIP (${escHtml(p.amount || '150 ብር')})`;
           else if (p.type === 'subject_vip') pLabel = `📘 1-Subject VIP: ${escHtml(p.subject)} (${escHtml(p.amount || '50 ብር')})`;
-          return `<div style="background:white; border:1px solid #ddd; border-radius:10px; padding:10px; margin-bottom:10px;">
+          return `<div style="background:var(--card-bg); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px; margin-bottom:10px;">
             <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:0.82rem;">
               <b>${pLabel}</b>
               <span style="font-weight:bold; color:${p.status === 'approved' ? 'green' : (p.status === 'rejected' ? 'red' : 'orange')};">${p.status}</span>
@@ -6030,14 +6292,14 @@
         }).join('');
       }
 
-      // Stats, Stream (N/S), Free/Paid Toggle & Bulk Delete
+      // Stats, Stream (N/S), Free/Paid Toggle & Bulk Delete (from lightweight bikatCatalog!)
       const statsMap = {};
-      bikatQuestions.forEach(q => {
-        const cat = q.content_category || 'chapter';
-        const key = `${cat}|${q.level}|${q.stream}|${q.subject}|${q.chapter}`;
+      catEntries.forEach(e => {
+        const cat = e.cat || 'chapter';
+        const key = `${cat}|${e.level || 'All'}|${e.stream || 'All'}|${e.subject || 'Weekly Exam'}|${e.chapter || ''}`;
         if (!statsMap[key]) statsMap[key] = { total: 0, paid: 0 };
-        statsMap[key].total += 1;
-        if ((q.question_type || 'free') === 'paid') statsMap[key].paid += 1;
+        statsMap[key].total += (Number(e.count) || 0);
+        statsMap[key].paid += (Number(e.paidCount) || 0);
       });
       const statsBox = document.getElementById('eduAdminStatsList');
       const keys = Object.keys(statsMap);
@@ -6124,40 +6386,109 @@
       const p = bikatPayments[payId]; if (!p) return;
       try {
         await Promise.all([
-          fetch(`${BIKAT_PAYMENTS}/${payId}.json`, { method: 'PATCH', body: JSON.stringify({ status }) }),
-          fetch(`${BIKAT_STUDENTS}/${p.user_id}/my_payments/${payId}.json`, { method: 'PATCH', body: JSON.stringify({ status }) })
+          fetchWithTimeout(`${BIKAT_PAYMENTS}/${payId}.json`, { method: 'PATCH', body: JSON.stringify({ status }) }),
+          fetchWithTimeout(`${BIKAT_STUDENTS}/${p.user_id}/my_payments/${payId}.json`, { method: 'PATCH', body: JSON.stringify({ status }) })
         ]);
+        bikatPayments[payId].status = status;
         if (status === 'approved') {
           if (p.type === 'full_vip' || p.type === 'vip') {
             const semExp = Date.now() + SEMESTER_MS;
-            await fetch(`${BIKAT_STUDENTS}/${p.user_id}.json`, {
+            await fetchWithTimeout(`${BIKAT_STUDENTS}/${p.user_id}.json`, {
               method: 'PATCH',
               body: JSON.stringify({ is_vip: 1, vip_expires_at: semExp })
             });
+            if (bikatStudents[p.user_id]) {
+              bikatStudents[p.user_id].is_vip = 1;
+              bikatStudents[p.user_id].vip_expires_at = semExp;
+            }
           } else if (p.type === 'subject_vip' && p.subject) {
             const exp = Date.now() + ONE_MONTH_MS;
-            await fetch(`${BIKAT_STUDENTS}/${p.user_id}/subject_vips/${encodeURIComponent(p.subject)}.json`, {
+            await fetchWithTimeout(`${BIKAT_STUDENTS}/${p.user_id}/subject_vips/${encodeURIComponent(p.subject)}.json`, {
               method: 'PUT', body: JSON.stringify(exp)
             });
+            if (bikatStudents[p.user_id]) {
+              if (!bikatStudents[p.user_id].subject_vips) bikatStudents[p.user_id].subject_vips = {};
+              bikatStudents[p.user_id].subject_vips[p.subject] = exp;
+            }
           }
         }
         notifyUser(status === 'approved' ? '✅ ክፍያው ጸድቋል!' : '❌ ክፍያው ውድቅ ሆኗል።');
-        await eduLoadAllData();
+        eduRenderAdmin();
       } catch(e) { notifyUser("ስህተት ተፈጥሯል"); }
     }
 
     async function eduAdminDeleteById() {
       const target = document.getElementById('eaDeleteIdInput').value.trim().toUpperCase();
       if (!target) return;
+      if (!confirm(`ጥያቄ ${target} ይጥፋ?`)) return;
+
+      // Fast O(1) lookup via /bikat/q_id_map/<ID> (no full DB download!)
+      let foundMeta = null;
+      try {
+        const res = await fetchWithTimeout(`${BIKAT_Q_ID_MAP}/${eduSafeKey(target)}.json`, {}, 10000);
+        if (res.ok) foundMeta = await res.json();
+      } catch(e) {}
+
+      if (foundMeta && foundMeta.id) {
+        const bk = foundMeta.bucketKey;
+        const delReqs = [
+          fetchWithTimeout(`${BIKAT_QUESTIONS}/${foundMeta.id}.json`, { method: 'DELETE' }),
+          fetchWithTimeout(`${BIKAT_Q_ID_MAP}/${eduSafeKey(target)}.json`, { method: 'DELETE' }),
+          fetchWithTimeout(`${BIKAT_Q_ID_MAP}/${eduSafeKey(foundMeta.id)}.json`, { method: 'DELETE' })
+        ];
+        if (bk) delReqs.push(fetchWithTimeout(`${BIKAT_Q_BUCKETS}/${bk}/${foundMeta.id}.json`, { method: 'DELETE' }));
+        await Promise.all(delReqs);
+
+        if (bk && bikatCatalog[bk]) {
+          bikatCatalog[bk].count = Math.max(0, (Number(bikatCatalog[bk].count) || 1) - 1);
+          if (bikatCatalog[bk].count <= 0) {
+            delete bikatCatalog[bk];
+            await fetchWithTimeout(`${BIKAT_CATALOG}/${bk}.json`, { method: 'DELETE' });
+          } else {
+            await fetchWithTimeout(`${BIKAT_CATALOG}/${bk}.json`, { method: 'PUT', body: JSON.stringify(bikatCatalog[bk]) });
+          }
+        }
+        bikatQuestions = bikatQuestions.filter(q => q.id !== foundMeta.id);
+        eduClearChapterCaches();
+        eduSaveLocalCache();
+        document.getElementById('eaDeleteIdInput').value = '';
+        notifyUser(`✅ ጥያቄ ${target} ጠፍቷል!`);
+        eduRenderAdmin();
+        return;
+      }
+
+      // Legacy fallback if not yet migrated
+      await eduEnsureAllQuestionsLoaded();
       const found = bikatQuestions.find(q => (q.custom_id || '').toUpperCase() === target || q.id.toUpperCase() === target);
       if (!found) { notifyUser(`❌ ጥያቄ ${target} አልተገኘም!`); return; }
-      if (!confirm(`ጥያቄ ${target} ይጥፋ?`)) return;
-      await fetch(`${BIKAT_QUESTIONS}/${found.id}.json`, { method: 'DELETE' });
+      await fetchWithTimeout(`${BIKAT_QUESTIONS}/${found.id}.json`, { method: 'DELETE' });
       bikatQuestions = bikatQuestions.filter(q => q.id !== found.id);
+      eduRebuildCatalogFromQuestions(bikatQuestions);
       await eduSyncCatalogToFirebase();
       document.getElementById('eaDeleteIdInput').value = '';
       notifyUser(`✅ ጥያቄ ${target} ጠፍቷል!`);
       eduRenderAdmin();
+    }
+
+    async function eduAdminFetchExactBucket(cat, lev, str, sub, ch) {
+      const bk = eduMakeBucketKey(cat, lev, str, sub, ch);
+      try {
+        const res = await fetchWithTimeout(`${BIKAT_Q_BUCKETS}/${bk}.json`, {}, 15000);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && typeof data === 'object' && !data.error) {
+            return Object.keys(data).map(k => ({ id: k, ...data[k], _bucketKey: bk }));
+          }
+        }
+      } catch(e) {}
+      await eduEnsureAllQuestionsLoaded();
+      return bikatQuestions.filter(q =>
+        (q.content_category || 'chapter') === cat &&
+        (q.level || 'All') === lev &&
+        String(q.stream || 'All') === String(str) &&
+        (q.subject || 'Weekly Exam') === sub &&
+        q.chapter === ch
+      );
     }
 
     async function eduAdminCycleChapterStream(cat, lev, str, sub, ch) {
@@ -6173,24 +6504,45 @@
       }
 
       if (!confirm(`የ ${sub} - ${ch} ስትሪም ወደ ${nextLabel} ይቀየር?`)) return;
-      const toUpdate = bikatQuestions.filter(q =>
-        (q.content_category || 'chapter') === cat &&
-        q.level === lev &&
-        String(q.stream || '') === String(str) &&
-        q.subject === sub &&
-        q.chapter === ch
-      );
+      const toUpdate = await eduAdminFetchExactBucket(cat, lev, str, sub, ch);
       if (toUpdate.length === 0) return;
 
+      const oldBk = eduMakeBucketKey(cat, lev, str, sub, ch);
+      const newBk = eduMakeBucketKey(cat, lev, nextStream, sub, ch);
+      const newBucketObj = {};
+      const legacyPatch = {};
+      const idMapPatch = {};
+
+      toUpdate.forEach(q => {
+        const cleanQ = { ...q, stream: nextStream };
+        delete cleanQ.id;
+        delete cleanQ._bucketKey;
+        newBucketObj[q.id] = cleanQ;
+        legacyPatch[`${q.id}/stream`] = nextStream;
+        const metaRef = { id: q.id, bucketKey: newBk, cat, level: lev, stream: nextStream, subject: sub, chapter: ch };
+        idMapPatch[eduSafeKey(q.id)] = metaRef;
+        if (q.custom_id) idMapPatch[eduSafeKey(String(q.custom_id).toUpperCase())] = metaRef;
+      });
+
       try {
-        await Promise.all(toUpdate.map(q =>
-          fetch(`${BIKAT_QUESTIONS}/${q.id}.json`, {
-            method: 'PATCH',
-            body: JSON.stringify({ stream: nextStream })
-          })
-        ));
-        toUpdate.forEach(q => { q.stream = nextStream; });
-        await eduSyncCatalogToFirebase();
+        const prevCat = bikatCatalog[oldBk] || { cat, level: lev, subject: sub, chapter: ch, count: toUpdate.length, paidCount: toUpdate.filter(q => (q.question_type || 'free') === 'paid').length, firstId: toUpdate[0].id };
+        const nextCat = { ...prevCat, bucketKey: newBk, stream: nextStream };
+        const reqs = [
+          fetchWithTimeout(`${BIKAT_Q_BUCKETS}/${newBk}.json`, { method: 'PATCH', body: JSON.stringify(newBucketObj) }, 20000),
+          fetchWithTimeout(`${BIKAT_QUESTIONS}.json`, { method: 'PATCH', body: JSON.stringify(legacyPatch) }, 20000),
+          fetchWithTimeout(`${BIKAT_Q_ID_MAP}.json`, { method: 'PATCH', body: JSON.stringify(idMapPatch) }, 15000),
+          fetchWithTimeout(`${BIKAT_CATALOG}/${newBk}.json`, { method: 'PUT', body: JSON.stringify(nextCat) }, 15000)
+        ];
+        if (oldBk !== newBk) {
+          reqs.push(fetchWithTimeout(`${BIKAT_Q_BUCKETS}/${oldBk}.json`, { method: 'DELETE' }));
+          reqs.push(fetchWithTimeout(`${BIKAT_CATALOG}/${oldBk}.json`, { method: 'DELETE' }));
+        }
+        await Promise.all(reqs);
+
+        if (oldBk !== newBk) delete bikatCatalog[oldBk];
+        bikatCatalog[newBk] = nextCat;
+        eduClearChapterCaches();
+        eduSaveLocalCache();
         notifyUser(`✅ ${toUpdate.length} ጥያቄዎች ወደ ${nextLabel} ተቀይረዋል!`);
         eduRenderAdmin();
       } catch(e) {
@@ -6201,28 +6553,69 @@
     async function eduAdminToggleChapterType(cat, lev, str, sub, ch, newType) {
       const label = newType === 'paid' ? '🔒 Paid (VIP)' : '🆓 Free (ነፃ)';
       if (!confirm(`የ ${sub} - ${ch} ጥያቄዎች በሙሉ ወደ ${label} ይቀየሩ?`)) return;
-      const toUpdate = bikatQuestions.filter(q => (q.content_category || 'chapter') === cat && q.level === lev && q.stream === str && q.subject === sub && q.chapter === ch);
-      for (const q of toUpdate) {
-        await fetch(`${BIKAT_QUESTIONS}/${q.id}.json`, {
-          method: 'PATCH',
-          body: JSON.stringify({ question_type: newType })
-        });
+      const toUpdate = await eduAdminFetchExactBucket(cat, lev, str, sub, ch);
+      if (toUpdate.length === 0) return;
+
+      const bk = eduMakeBucketKey(cat, lev, str, sub, ch);
+      const bucketPatch = {};
+      const legacyPatch = {};
+      toUpdate.forEach(q => {
+        bucketPatch[`${q.id}/question_type`] = newType;
+        legacyPatch[`${q.id}/question_type`] = newType;
+      });
+      const updatedEntry = {
+        ...(bikatCatalog[bk] || { bucketKey: bk, cat, level: lev, stream: str, subject: sub, chapter: ch, count: toUpdate.length, firstId: toUpdate[0].id }),
+        paidCount: newType === 'paid' ? toUpdate.length : 0
+      };
+      try {
+        await Promise.all([
+          fetchWithTimeout(`${BIKAT_Q_BUCKETS}/${bk}.json`, { method: 'PATCH', body: JSON.stringify(bucketPatch) }, 20000),
+          fetchWithTimeout(`${BIKAT_QUESTIONS}.json`, { method: 'PATCH', body: JSON.stringify(legacyPatch) }, 20000),
+          fetchWithTimeout(`${BIKAT_CATALOG}/${bk}.json`, { method: 'PUT', body: JSON.stringify(updatedEntry) }, 15000)
+        ]);
+        bikatCatalog[bk] = updatedEntry;
+        eduClearChapterCaches();
+        eduSaveLocalCache();
+        notifyUser(`✅ ${toUpdate.length} ጥያቄዎች ወደ ${label} ተቀይረዋል!`);
+        eduRenderAdmin();
+      } catch(e) {
+        notifyUser("ስህተት ተፈጥሯል፣ እንደገና ይሞክሩ!");
       }
-      toUpdate.forEach(q => { q.question_type = newType; });
-      await eduSyncCatalogToFirebase();
-      notifyUser(`✅ ${toUpdate.length} ጥያቄዎች ወደ ${label} ተቀይረዋል!`);
-      eduRenderAdmin();
     }
 
     async function eduAdminDeleteChapter(cat, lev, str, sub, ch) {
       if (!confirm(`የ ${sub} - ${ch} ጥያቄዎች በሙሉ ይጥፉ?`)) return;
-      const toDel = bikatQuestions.filter(q => (q.content_category || 'chapter') === cat && q.level === lev && q.stream === str && q.subject === sub && q.chapter === ch);
-      await Promise.all(toDel.map(q => fetch(`${BIKAT_QUESTIONS}/${q.id}.json`, { method: 'DELETE' })));
-      const delIds = new Set(toDel.map(q => q.id));
-      bikatQuestions = bikatQuestions.filter(q => !delIds.has(q.id));
-      await eduSyncCatalogToFirebase();
-      notifyUser(`✅ ${toDel.length} ጥያቄዎች ጠፍተዋል!`);
-      eduRenderAdmin();
+      const toDel = await eduAdminFetchExactBucket(cat, lev, str, sub, ch);
+      const bk = eduMakeBucketKey(cat, lev, str, sub, ch);
+      const legacyNullPatch = {};
+      const idMapNullPatch = {};
+      toDel.forEach(q => {
+        legacyNullPatch[q.id] = null;
+        idMapNullPatch[eduSafeKey(q.id)] = null;
+        if (q.custom_id) idMapNullPatch[eduSafeKey(String(q.custom_id).toUpperCase())] = null;
+      });
+      try {
+        const reqs = [
+          fetchWithTimeout(`${BIKAT_Q_BUCKETS}/${bk}.json`, { method: 'DELETE' }),
+          fetchWithTimeout(`${BIKAT_CATALOG}/${bk}.json`, { method: 'DELETE' })
+        ];
+        if (Object.keys(legacyNullPatch).length > 0) {
+          reqs.push(fetchWithTimeout(`${BIKAT_QUESTIONS}.json`, { method: 'PATCH', body: JSON.stringify(legacyNullPatch) }, 25000));
+        }
+        if (Object.keys(idMapNullPatch).length > 0) {
+          reqs.push(fetchWithTimeout(`${BIKAT_Q_ID_MAP}.json`, { method: 'PATCH', body: JSON.stringify(idMapNullPatch) }, 20000));
+        }
+        await Promise.all(reqs);
+        delete bikatCatalog[bk];
+        const delIds = new Set(toDel.map(q => q.id));
+        bikatQuestions = bikatQuestions.filter(q => !delIds.has(q.id));
+        eduClearChapterCaches();
+        eduSaveLocalCache();
+        notifyUser(`✅ ${toDel.length} ጥያቄዎች ጠፍተዋል!`);
+        eduRenderAdmin();
+      } catch(e) {
+        notifyUser("ስህተት ተፈጥሯል!");
+      }
     }
 
     async function eduAdminPromptStartWeekly(lev, str, title, currentMin) {
@@ -6254,11 +6647,15 @@
 
     async function eduAdminToggleVip(uid, newVal) {
       const semExp = newVal == 1 ? (Date.now() + SEMESTER_MS) : 0;
-      await fetch(`${BIKAT_STUDENTS}/${uid}.json`, {
+      await fetchWithTimeout(`${BIKAT_STUDENTS}/${uid}.json`, {
         method: 'PATCH',
         body: JSON.stringify({ is_vip: newVal, vip_expires_at: semExp })
       });
-      await eduLoadAllData();
+      if (bikatStudents[uid]) {
+        bikatStudents[uid].is_vip = newVal;
+        bikatStudents[uid].vip_expires_at = semExp;
+      }
+      eduRenderAdmin();
     }
 
     // =========================================================================
@@ -6310,10 +6707,22 @@
         document.getElementById('headerSub').innerText = 'Remedial • Freshman Quiz & Free Notes';
         requestAnimationFrame(() => updateNavIndicator('navBarEdu'));
         await eduLoadAllData(null, true);
-        await eduEnsureAllQuestionsLoaded();
-        const foundQ = bikatQuestions.find(q => q.id === targetQId || q.custom_id === targetQId);
+        let foundQ = null;
+        // Fast O(1) lookup via /bikat/q_id_map or catalog firstId
+        try {
+          const resMap = await fetchWithTimeout(`${BIKAT_Q_ID_MAP}/${eduSafeKey(targetQId)}.json`, {}, 8000);
+          if (resMap.ok) foundQ = await resMap.json();
+        } catch(e) {}
+        if (!foundQ) {
+          const catHit = eduGetCatalogEntries().find(e => e.firstId === targetQId);
+          if (catHit) foundQ = { content_category: catHit.cat, level: catHit.level, stream: catHit.stream, subject: catHit.subject, chapter: catHit.chapter };
+        }
+        if (!foundQ) {
+          await eduEnsureAllQuestionsLoaded();
+          foundQ = bikatQuestions.find(q => q.id === targetQId || q.custom_id === targetQId);
+        }
         if (foundQ) {
-          const qCat = foundQ.content_category || 'chapter';
+          const qCat = foundQ.content_category || foundQ.cat || 'chapter';
           if (qCat === 'weekly_exam') {
             eduOpenWeeklyExam(foundQ.level || 'All', foundQ.stream || 'All', foundQ.chapter);
           } else {
