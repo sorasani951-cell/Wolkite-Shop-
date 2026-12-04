@@ -1,0 +1,19 @@
+{
+  "name": "Wolkite Digital Hub — Shop & BIKAT Education",
+  "short_name": "Wolkite Hub",
+  "description": "Wolkite University Campus Marketplace & BIKAT Offline Exam/Quiz + Short Notes Super App",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B1120",
+  "theme_color": "#064E3B",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
