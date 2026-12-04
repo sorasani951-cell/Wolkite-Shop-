@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Wolkite Digital Hub — Wolkite Shop & BIKAT Education</title>
   <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="icon" href="./icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icon.png">
   <meta name="theme-color" content="#064E3B">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -4723,10 +4723,7 @@
     // RICH-TEXT PROTECTED SHORT NOTES (PHONE STORAGE + ANTI-SHARE READER)
     // =========================================================================
     function eduRenderRichNoteHtml(rawText) {
-      const lines = String(rawText || '').replace(/
-/g, '
-').split('
-');
+      const lines = String(rawText || '').replace(/\r\n/g, '\n').split('\n');
       let html = '';
       let inList = false;
 
@@ -4737,8 +4734,7 @@
         // Bold: **text**
         t = t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
         // Italic: *text*
-        t = t.replace(/(^|[^\*])\*([^\*
-]+?)\*(?!\*)/g, '$1<em>$2</em>');
+        t = t.replace(/(^|[^\*])\*([^\*\n]+?)\*(?!\*)/g, '$1<em>$2</em>');
         // Inline Term/Code: `text`
         t = t.replace(/`([^`]+?)`/g, '<code class="nr-term">$1</code>');
         return t;
