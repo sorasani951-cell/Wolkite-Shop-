@@ -1293,6 +1293,120 @@
       cursor: pointer; transition: transform 0.12s;
     }
     .note-tool-btn:active { transform: scale(0.94); }
+
+    /* =========================================
+       BIKAT REGISTRATION, BIG 4-BOX POPUP & 4-CARD DASHBOARD
+       ========================================= */
+    .bikat-reg-card {
+      background: var(--card-bg); border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg); padding: 22px 18px;
+      box-shadow: var(--shadow-md); animation: fadeUp 0.25s ease;
+    }
+    .bikat-reg-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--edu-bg); color: var(--edu-accent);
+      padding: 6px 13px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .bikat-privacy-box {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: rgba(16, 185, 129, 0.10); border: 1px solid rgba(16, 185, 129, 0.30);
+      border-radius: 14px; padding: 11px 13px; margin: 12px 0 16px;
+      font-size: 0.76rem; color: var(--text-soft); line-height: 1.5;
+    }
+    .stream-picker-trigger {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 15px 16px; border-radius: 16px; border: 2px dashed var(--edu-accent);
+      background: var(--edu-bg); color: var(--text); font-size: 0.92rem; font-weight: 800;
+      cursor: pointer; text-align: left; transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .stream-picker-trigger:active { transform: scale(0.98); }
+    .stream-picker-trigger.has-value {
+      border-style: solid; background: var(--card-bg);
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.14);
+    }
+
+    /* Big 4-Box Stream Selection Popup Cards */
+    .stream-box-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0 16px;
+    }
+    .stream-box-card {
+      background: var(--surface); border: 2px solid var(--border); border-radius: 18px;
+      padding: 20px 12px; min-height: 118px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      cursor: pointer; text-align: center; position: relative;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .stream-box-card:active { transform: scale(0.96); }
+    .stream-box-card .sb-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.65rem;
+      background: var(--card-bg); box-shadow: var(--shadow-sm);
+    }
+    .stream-box-card .sb-title { font-size: 0.9rem; font-weight: 800; color: var(--text); line-height: 1.25; }
+    .stream-box-card .sb-sub { font-size: 0.72rem; color: var(--gray); font-weight: 600; }
+    .stream-box-card.selected {
+      border-color: var(--edu-accent); background: var(--edu-bg);
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.22);
+    }
+    .stream-box-card.selected::after {
+      content: "✓"; position: absolute; top: 8px; right: 8px;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--edu-accent); color: white; font-size: 0.75rem; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* New BIKAT 4-Card Main Dashboard */
+    .bikat-home-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin-bottom: 14px;
+    }
+    .bikat-home-card {
+      background: var(--card-bg); border: 1.5px solid var(--border); border-radius: 20px;
+      padding: 20px 14px; min-height: 148px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      gap: 8px; cursor: pointer; box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      position: relative; overflow: hidden;
+    }
+    .bikat-home-card:active { transform: scale(0.96); }
+    .bikat-home-card .bh-icon {
+      width: 56px; height: 56px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.75rem;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.10);
+    }
+    .bikat-home-card .bh-title { font-size: 0.94rem; font-weight: 800; color: var(--text); line-height: 1.25; }
+    .bikat-home-card .bh-sub { font-size: 0.72rem; color: var(--gray); line-height: 1.35; }
+    .bikat-home-card .bh-pill {
+      font-size: 0.68rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      background: var(--surface); color: var(--text-soft); margin-top: 2px;
+    }
+    .bikat-home-card.card-chap { border-top: 4px solid var(--edu-accent); }
+    .bikat-home-card.card-chap .bh-icon { background: linear-gradient(135deg, #4338CA, #6366F1); }
+    .bikat-home-card.card-chap .bh-pill { background: var(--edu-bg); color: var(--edu-accent); }
+
+    .bikat-home-card.card-exam { border-top: 4px solid #F59E0B; }
+    .bikat-home-card.card-exam .bh-icon { background: linear-gradient(135deg, #D97706, #F59E0B); }
+    .bikat-home-card.card-exam .bh-pill { background: var(--gold-bg); color: var(--gold); }
+
+    .bikat-home-card.card-note { border-top: 4px solid #10B981; }
+    .bikat-home-card.card-note .bh-icon { background: linear-gradient(135deg, #059669, #10B981); }
+    .bikat-home-card.card-note .bh-pill { background: rgba(16, 185, 129, 0.14); color: #059669; }
+    body[data-theme="dark"] .bikat-home-card.card-note .bh-pill { color: #6EE7B7; }
+
+    .bikat-home-card.card-weekly { border-top: 4px solid #EF4444; }
+    .bikat-home-card.card-weekly .bh-icon { background: linear-gradient(135deg, #DC2626, #F97316); }
+    .bikat-home-card.card-weekly .bh-pill { background: rgba(239, 68, 68, 0.14); color: var(--danger); }
+
+    .auto-user-pill {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px; border-radius: 12px; background: var(--surface);
+      border: 1px solid var(--border); font-size: 0.86rem; font-weight: 700; color: var(--text);
+    }
+    .auto-user-pill span.auto-tag {
+      font-size: 0.68rem; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16); color: #059669;
+    }
+    body[data-theme="dark"] .auto-user-pill span.auto-tag { color: #6EE7B7; }
   </style>
 </head>
 <body>
@@ -1680,7 +1794,7 @@
                 <div style="font-size:0.76rem; opacity:0.9; margin-top:2px;" id="eduLevelDisplay">📚 ክፍል: ገና አልተመረጠም</div>
               </div>
             </div>
-            <button class="btn-change-stream" onclick="eduShowLevelPicker()">🔄 Change Stream</button>
+            <button id="eduAdminSwitchStreamBtn" class="btn-change-stream" style="display:none; padding:8px 12px; font-size:0.74rem;" onclick="eduOpenStreamPopup('admin_test')">⚙️ Switch</button>
           </div>
           <div class="edu-hero-meta">
             <span class="edu-chip" id="eduVipChip">👤 Free Tier</span>
@@ -1707,11 +1821,11 @@
 
         <!-- Interactive Step Navigation Buttons for Students -->
         <div class="edu-stepper" id="eduStepBar">
-          <button type="button" class="edu-step-item active" id="eduStep1" onclick="eduStepClick(1)">1. Stream</button>
+          <button type="button" class="edu-step-item active" id="eduStep1" onclick="eduStepClick(1)">1. 🏠 Home</button>
           <span class="edu-step-arrow">›</span>
-          <button type="button" class="edu-step-item" id="eduStep2" onclick="eduStepClick(2)">2. Subject</button>
+          <button type="button" class="edu-step-item" id="eduStep2" onclick="eduStepClick(2)">2. 📘 Subject</button>
           <span class="edu-step-arrow">›</span>
-          <button type="button" class="edu-step-item" id="eduStep3" onclick="eduStepClick(3)">3. Quiz / Exam</button>
+          <button type="button" class="edu-step-item" id="eduStep3" onclick="eduStepClick(3)">3. 📝 Practice</button>
         </div>
 
         <!-- Offline App (Chrome PWA) Banner inside BIKAT Education -->
@@ -1877,6 +1991,7 @@
             <div class="p-tab" onclick="eduSwitchAdminTab('ea-notify', this)">📢 Notify</div>
             <div class="p-tab" onclick="eduSwitchAdminTab('ea-pay', this)">💳 Payments</div>
             <div class="p-tab" onclick="eduSwitchAdminTab('ea-manage', this)">🗑 Manage</div>
+            <div class="p-tab" id="eaStreamReqTabBtn" onclick="eduSwitchAdminTab('ea-stream-req', this)">🔄 Requests</div>
             <div class="p-tab" onclick="eduSwitchAdminTab('ea-students', this)">👥 Students</div>
             <div class="p-tab" id="eaFeedbackTabBtn" onclick="eduSwitchAdminTab('ea-feedback', this)">💬 Feedback</div>
           </div>
@@ -1999,6 +2114,12 @@
               <input type="text" id="eaStudentSearchInput" placeholder="🔍 ተማሪ ፈልግ (በስም፣ @username ወይም ID)..." oninput="eduRenderAdminStudentsList()">
             </div>
             <div id="eduAdminStudentsList"></div>
+          </div>
+
+          <!-- STREAM CHANGE REQUESTS LIST (ADMIN APPROVAL) -->
+          <div id="ea-stream-req" class="p-content">
+            <p style="font-size:0.78rem; color:var(--gray); margin-bottom:10px;">ተማሪዎች ከፕሮፋይላቸው የላኩት የክፍል (Stream) መቀየሪያ ጥያቄዎች፦</p>
+            <div id="eduAdminStreamReqList"></div>
           </div>
 
           <!-- STUDENT FEEDBACKS LIST -->
@@ -2212,6 +2333,20 @@
     <div class="modal-content">
       <span class="close-modal" onclick="eduCloseStudentProgressModal()">&times;</span>
       <div id="studentProgressModalBody"></div>
+    </div>
+  </div>
+
+  <!-- BIG 4-BOX STREAM PICKER POPUP MODAL (Registration & Profile Change Request) -->
+  <div id="eduStreamPickerModal" class="modal modal-stacked">
+    <div class="modal-content">
+      <span class="close-modal" onclick="eduCloseStreamPopup()">&times;</span>
+      <div style="text-align:center; margin-bottom:6px;">
+        <span class="bikat-reg-badge" id="eduStreamModalBadge">📚 የትምህርት ክፍል ይምረጡ</span>
+        <h3 id="eduStreamModalTitle" style="font-size:1.12rem; color:var(--text);">ክፍልዎን ይምረጡ</h3>
+        <p id="eduStreamModalSub" style="font-size:0.78rem; color:var(--gray); margin-top:4px;">ከታች ካሉት 4 አማራጮች የራስዎን ክፍል አንዴ ይንኩ👇</p>
+      </div>
+      <div class="stream-box-grid" id="eduStreamBoxGrid"></div>
+      <button type="button" id="eduStreamConfirmBtn" class="btn-action btn-edu" style="padding:13px; font-size:0.9rem;" onclick="eduConfirmStreamPopup()">✅ አረጋግጥ (Confirm)</button>
     </div>
   </div>
 
@@ -2721,7 +2856,7 @@
     }
 
     window.onclick = function(event) {
-      const modals = ['productModal', 'editShopModal', 'editProductModal', 'addOfferModal', 'orderPhoneModal', 'shareImageModal', 'eduPaymentModal', 'guideModal', 'studentProgressModal', 'weeklyExamReviewModal'];
+      const modals = ['productModal', 'editShopModal', 'editProductModal', 'addOfferModal', 'orderPhoneModal', 'shareImageModal', 'eduPaymentModal', 'guideModal', 'studentProgressModal', 'weeklyExamReviewModal', 'eduStreamPickerModal'];
       modals.forEach(mId => {
         const el = document.getElementById(mId);
         if (event.target === el) {
@@ -3115,6 +3250,12 @@
     const BIKAT_CATALOG = `${DB_BASE}/bikat/catalog`;
     const BIKAT_NOTES_CATALOG = `${DB_BASE}/bikat/notes_catalog`;
     const BIKAT_NOTES_BUCKETS = `${DB_BASE}/bikat/notes_buckets`;
+    const BIKAT_STREAM_REQUESTS = `${DB_BASE}/bikat/stream_requests`;
+    let bikatStreamRequests = {};
+    let eduStreamReqLoaded = false;
+    let eduStreamPopupMode = 'register'; // 'register' | 'change_request' | 'admin_test'
+    let eduStreamPopupSelected = null; // { level, stream }
+    let eduRegSelectedStream = null;   // { level, stream }
 
     let bikatNotesCatalog = {};
     let eduOfflineSubjectsMap = {}; // Tracks which subjects are saved in phone's IndexedDB
@@ -3742,6 +3883,15 @@
       } catch(e) {}
     }
 
+    async function eduEnsureStreamRequestsLoaded(force = false) {
+      if (eduStreamReqLoaded && !force) return;
+      try {
+        const resSR = await fetchWithTimeout(`${BIKAT_STREAM_REQUESTS}.json`, {}, 15000);
+        bikatStreamRequests = (await resSR.json()) || {};
+        eduStreamReqLoaded = true;
+      } catch(e) {}
+    }
+
     function eduSwitchTab(viewId, btn) {
       document.querySelectorAll('#mode-edu .view').forEach(v => v.classList.remove('active'));
       document.querySelectorAll('#navBarEdu .nav-btn').forEach(b => b.classList.remove('active'));
@@ -3773,6 +3923,7 @@
         // INSTANT ADMIN OPEN: Uses lightweight bikatCatalog (never downloads 3,500+ questions!)
         eduRenderAdmin();
         if (!eduAllStudentsLoaded) eduEnsureAllStudentsLoaded().then(() => eduRenderAdmin());
+        if (!eduStreamReqLoaded) eduEnsureStreamRequestsLoaded().then(() => eduRenderAdmin());
       }
     }
 
@@ -3790,6 +3941,10 @@
         const sBox = document.getElementById('eduAdminStudentsList');
         if (sBox) sBox.innerHTML = `<div class="stage-load-pill"><span class="mini-spinner"></span><span>ተማሪዎችን በመጫን ላይ...</span></div>`;
         eduEnsureAllStudentsLoaded(true).then(() => eduRenderAdmin());
+      } else if (tabId === 'ea-stream-req' && !eduStreamReqLoaded) {
+        const srBox = document.getElementById('eduAdminStreamReqList');
+        if (srBox) srBox.innerHTML = `<div class="stage-load-pill"><span class="mini-spinner"></span><span>የክፍል መቀየሪያ ጥያቄዎችን በመጫን ላይ...</span></div>`;
+        eduEnsureStreamRequestsLoaded(true).then(() => eduRenderAdmin());
       } else if (tabId === 'ea-feedback' && !eduFeedbacksLoaded) {
         const fBox = document.getElementById('eduAdminFeedbackList');
         if (fBox) fBox.innerHTML = `<div class="stage-load-pill"><span class="mini-spinner"></span><span>አስተያየቶችን በመጫን ላይ...</span></div>`;
@@ -4088,6 +4243,8 @@
     function eduRenderHero() {
       if (!myStudent) return;
       document.getElementById('eduWelcomeName').innerText = `👋 ሰላም ${myStudent.full_name || 'ተማሪ'}!`;
+      const admSwBtn = document.getElementById('eduAdminSwitchStreamBtn');
+      if (admSwBtn) admSwBtn.style.display = (Number(currentUser.id) === ADMIN_ID) ? 'inline-block' : 'none';
       document.getElementById('eduLevelDisplay').innerText = `📚 ክፍል: ${myStudent.education_level === 'Not Set' ? 'ገና አልተመረጠም' : myStudent.education_level}`;
 
       const tier = eduGetStudentVipTier(myStudent);
@@ -4335,15 +4492,431 @@
       return null;
     }
 
+    function eduIsStudentRegistered() {
+      if (!myStudent) return false;
+      const parsed = eduParseLevelStream(myStudent.education_level);
+      if (!parsed) return false;
+      // Existing students who already selected a stream before this update pass automatically
+      if (myStudent.is_registered === false) return false;
+      return true;
+    }
+
     function eduRenderInitialQuizView() {
+      if (!eduIsStudentRegistered()) {
+        eduShowRegistrationScreen();
+        return;
+      }
+      const parsed = eduParseLevelStream(myStudent.education_level);
+      eduNav.level = parsed.level;
+      eduNav.stream = parsed.stream;
+      eduShowHomeDashboard();
+    }
+
+    // =========================================================================
+    // BIKAT FIRST-TIME REGISTRATION & BIG 4-BOX STREAM PICKER POPUP
+    // =========================================================================
+    const BIKAT_STREAMS_LIST = [
+      { level: 'Remedial', stream: 'Natural', icon: '🧬', title: 'Remedial Natural', sub: 'የተፈጥሮ ሳይንስ (Remedial)' },
+      { level: 'Remedial', stream: 'Social',  icon: '📖', title: 'Remedial Social',  sub: 'ማህበራዊ ሳይንስ (Remedial)' },
+      { level: 'Freshman', stream: 'Natural', icon: '🎓', title: 'Freshman Natural', sub: '1ኛ ዓመት (Natural)' },
+      { level: 'Freshman', stream: 'Social',  icon: '🏛️', title: 'Freshman Social',  sub: '1ኛ ዓመት (Social)' }
+    ];
+
+    function eduShowRegistrationScreen() {
+      const hero = document.getElementById('eduHeroBanner');
+      const stepBar = document.getElementById('eduStepBar');
+      const pwaBan = document.getElementById('eduPwaBanner');
+      if (hero) hero.style.display = 'none';
+      if (stepBar) stepBar.style.display = 'none';
+      if (pwaBan) pwaBan.style.display = 'none';
+
+      const stage = document.getElementById('eduQuizStage');
+      const suggestedName = (myStudent && myStudent.full_name && myStudent.full_name !== 'ተማሪ' && myStudent.full_name !== 'Guest')
+        ? myStudent.full_name
+        : ((currentUser.first_name || '') + (currentUser.last_name ? ' ' + currentUser.last_name : '')).trim();
+      const autoTg = currentUser.username ? `@${currentUser.username}` : (currentUser.id ? `Telegram ID: ${currentUser.id}` : 'Guest Account');
+      const chosenLbl = eduRegSelectedStream
+        ? `${eduRegSelectedStream.icon} ${eduRegSelectedStream.title}`
+        : '📚 ክፍል ይምረጡ (4 ምርጫዎች)';
+
+      stage.innerHTML = `
+        <div class="bikat-reg-card">
+          <div style="text-align:center; margin-bottom:16px;">
+            <span class="bikat-reg-badge">🎓 BIKAT Education • የተማሪ ምዝገባ</span>
+            <h2 style="font-size:1.25rem; font-weight:900; color:var(--text); margin-bottom:4px;">እንኳን ወደ BIKAT በደህና መጡ!</h2>
+            <p style="font-size:0.8rem; color:var(--gray); line-height:1.45;">ጥያቄዎችና Short Notes በክፍልዎ እንዲቀርቡልዎት አንዴ ብቻ ይመዝገቡ።</p>
+          </div>
+
+          <form id="bikatRegForm" onsubmit="eduSubmitRegistration(event)">
+            <div class="form-group">
+              <label>👤 ሙሉ ስምዎን ያስገቡ (Full Name)</label>
+              <input type="text" id="regFullNameInput" value="${escAttr(suggestedName)}" placeholder="ለምሳሌ: አበበ ከበደ" style="padding:14px; font-size:0.95rem; font-weight:600;" required>
+            </div>
+
+            <div class="form-group">
+              <label>✈️ ቴሌግራም Username (በራሱ የተሞላ)</label>
+              <div class="auto-user-pill">
+                <span>${escHtml(autoTg)}</span>
+                <span class="auto-tag">✓ Auto</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>📚 የትምህርት ክፍልዎን ይምረጡ (Stream)</label>
+              <button type="button" id="regStreamTrigger" class="stream-picker-trigger ${eduRegSelectedStream ? 'has-value' : ''}" onclick="eduOpenStreamPopup('register')">
+                <span id="regStreamTriggerText">${escHtml(chosenLbl)}</span>
+                <span style="font-size:0.82rem; color:var(--edu-accent);">ምረጥ ➔</span>
+              </button>
+            </div>
+
+            <div class="bikat-privacy-box">
+              <span style="font-size:1.25rem; line-height:1;">🔒</span>
+              <div>
+                <strong style="color:var(--text);">መረጃዎ ሙሉ በሙሉ ጥብቅ ነው!</strong><br>
+                ስምዎ፣ ቴሌግራም አድራሻዎ እና የክፍል ምርጫዎ ለBIKAT ትምህርት አገልግሎት ብቻ የሚውል ሲሆን ለማንም ሶስተኛ ወገን አይጋራም።
+              </div>
+            </div>
+
+            <button type="submit" id="bikatRegSubmitBtn" class="btn-action btn-edu" style="padding:14px; font-size:0.95rem; border-radius:15px;">🚀 ምዝገባውን አጠናቅቅና ጀምር</button>
+          </form>
+        </div>`;
+    }
+
+    function eduOpenStreamPopup(mode) {
+      eduStreamPopupMode = mode; // 'register' | 'change_request' | 'admin_test'
+      const curParsed = eduParseLevelStream(myStudent?.education_level);
+      if (mode === 'register') {
+        eduStreamPopupSelected = eduRegSelectedStream || null;
+        document.getElementById('eduStreamModalBadge').innerText = '📚 የትምህርት ክፍል ምርጫ';
+        document.getElementById('eduStreamModalTitle').innerText = 'የትኛው ክፍል ተማሪ ነዎት?';
+        document.getElementById('eduStreamModalSub').innerText = 'ከታች ካሉት 4 ሳጥኖች አንዱን ነክተው አረጋግጥ ይበሉ👇';
+        document.getElementById('eduStreamConfirmBtn').innerText = '✅ ክፍሉን ምረጥ (Select)';
+      } else if (mode === 'admin_test') {
+        eduStreamPopupSelected = curParsed ? BIKAT_STREAMS_LIST.find(x => x.level === curParsed.level && x.stream === curParsed.stream) : null;
+        document.getElementById('eduStreamModalBadge').innerText = '⚙️ Admin Stream Switch';
+        document.getElementById('eduStreamModalTitle').innerText = 'ክፍል ቀይር (Admin)';
+        document.getElementById('eduStreamModalSub').innerText = 'ለሙከራ የሚፈልጉትን ክፍል ይምረጡ👇';
+        document.getElementById('eduStreamConfirmBtn').innerText = '✅ ቀይር (Switch)';
+      } else {
+        eduStreamPopupSelected = null;
+        document.getElementById('eduStreamModalBadge').innerText = '🔄 የክፍል መቀየሪያ ጥያቄ';
+        document.getElementById('eduStreamModalTitle').innerText = 'ወደ የትኛው ክፍል መቀየር ይፈልጋሉ?';
+        document.getElementById('eduStreamModalSub').innerText = 'ጥያቄዎ ለአድሚን ይላካል፤ አድሚኑ ሲፈቅድ ወዲያውኑ ይቀየርልዎታል👇';
+        document.getElementById('eduStreamConfirmBtn').innerText = '📤 ለአድሚን ጥያቄ ላክ';
+      }
+      eduRenderStreamBoxGrid();
+      document.getElementById('eduStreamPickerModal').style.display = 'block';
+    }
+
+    function eduCloseStreamPopup() {
+      document.getElementById('eduStreamPickerModal').style.display = 'none';
+    }
+
+    function eduRenderStreamBoxGrid() {
+      const grid = document.getElementById('eduStreamBoxGrid');
+      if (!grid) return;
+      grid.innerHTML = BIKAT_STREAMS_LIST.map((item, idx) => {
+        const isSel = eduStreamPopupSelected && eduStreamPopupSelected.level === item.level && eduStreamPopupSelected.stream === item.stream;
+        return `
+          <div class="stream-box-card ${isSel ? 'selected' : ''}" onclick="eduSelectStreamBox(${idx})">
+            <div class="sb-icon">${item.icon}</div>
+            <div class="sb-title">${escHtml(item.title)}</div>
+            <div class="sb-sub">${escHtml(item.sub)}</div>
+          </div>`;
+      }).join('');
+    }
+
+    function eduSelectStreamBox(idx) {
+      eduStreamPopupSelected = BIKAT_STREAMS_LIST[idx] || null;
+      eduRenderStreamBoxGrid();
+    }
+
+    async function eduConfirmStreamPopup() {
+      if (!eduStreamPopupSelected) {
+        notifyUser("⚠️ እባክዎ ከ4ቱ ሳጥኖች አንዱን ክፍል ይምረጡ!");
+        return;
+      }
+      const chosen = eduStreamPopupSelected;
+      const displayLevel = `${chosen.level} (${chosen.stream})`;
+
+      if (eduStreamPopupMode === 'register') {
+        eduRegSelectedStream = chosen;
+        const trig = document.getElementById('regStreamTrigger');
+        const txt = document.getElementById('regStreamTriggerText');
+        if (trig) trig.classList.add('has-value');
+        if (txt) txt.innerText = `${chosen.icon} ${chosen.title}`;
+        eduCloseStreamPopup();
+        return;
+      }
+
+      if (eduStreamPopupMode === 'admin_test' || Number(currentUser.id) === ADMIN_ID) {
+        eduCloseStreamPopup();
+        await eduSetLevel(chosen.level, chosen.stream);
+        eduShowHomeDashboard();
+        notifyUser(`✅ ክፍልዎ ወደ ${displayLevel} ተቀይሯል!`);
+        return;
+      }
+
+      // Regular student: submit Stream Change Request for Admin Approval
+      if (myStudent && myStudent.education_level === displayLevel) {
+        notifyUser(`ℹ️ አሁንም ${displayLevel} ላይ ነዎት! እባክዎ ሌላ ክፍል ይምረጡ።`);
+        return;
+      }
+      const btn = document.getElementById('eduStreamConfirmBtn');
+      if (btn) { btn.innerText = 'በመላክ ላይ...'; btn.disabled = true; }
+      const reqPayload = {
+        user_id: currentUser.id,
+        full_name: (myStudent && myStudent.full_name) || currentUser.first_name || 'ተማሪ',
+        username: currentUser.username || '',
+        current_level: (myStudent && myStudent.education_level) || 'Not Set',
+        requested_level: displayLevel,
+        requested_lvl_short: chosen.level,
+        requested_stream: chosen.stream,
+        status: 'pending',
+        created_at: new Date().toISOString()
+      };
+      try {
+        await Promise.all([
+          fetchWithTimeout(`${BIKAT_STREAM_REQUESTS}/${currentUser.id}.json`, { method: 'PUT', body: JSON.stringify(reqPayload) }, 12000),
+          fetchWithTimeout(`${BIKAT_STUDENTS}/${currentUser.id}.json`, { method: 'PATCH', body: JSON.stringify({ pending_stream_request: reqPayload }) }, 12000)
+        ]);
+        bikatStreamRequests[currentUser.id] = reqPayload;
+        if (myStudent) myStudent.pending_stream_request = reqPayload;
+        eduSaveLocalCache();
+        eduCloseStreamPopup();
+        eduRenderProfile();
+        notifyUser(`✅ የክፍል መቀየሪያ ጥያቄዎ (ወደ ${displayLevel}) ለአድሚን ተልኳል!
+አድሚኑ ሲያጸድቀው ወዲያውኑ ይቀየርልዎታል።`);
+      } catch(e) {
+        notifyUser("⚠️ ጥያቄውን መላክ አልተቻለም፣ ኢንተርኔትዎን ቼክ አድርገው እንደገና ይሞክሩ።");
+      } finally {
+        if (btn) { btn.innerText = '📤 ለአድሚን ጥያቄ ላክ'; btn.disabled = false; }
+      }
+    }
+
+    async function eduSubmitRegistration(e) {
+      e.preventDefault();
+      const nameInp = document.getElementById('regFullNameInput');
+      const fullName = nameInp ? nameInp.value.trim() : '';
+      if (!fullName || fullName.length < 2) {
+        notifyUser("⚠️ እባክዎ ሙሉ ስምዎን በትክክል ያስገቡ!");
+        return;
+      }
+      if (!eduRegSelectedStream) {
+        notifyUser("⚠️ እባክዎ መጀመሪያ የትምህርት ክፍልዎን ይምረጡ!");
+        eduOpenStreamPopup('register');
+        return;
+      }
+
+      const btn = document.getElementById('bikatRegSubmitBtn');
+      if (btn) { btn.innerText = 'በመመዝገብ ላይ...'; btn.disabled = true; }
+
+      const displayLevel = `${eduRegSelectedStream.level} (${eduRegSelectedStream.stream})`;
+      const regPatch = {
+        full_name: fullName,
+        username: currentUser.username || (myStudent && myStudent.username) || '',
+        education_level: displayLevel,
+        is_registered: true,
+        registered_at: new Date().toISOString()
+      };
+      Object.assign(myStudent, regPatch);
+      bikatStudents[currentUser.id] = myStudent;
+      eduNav = { level: eduRegSelectedStream.level, stream: eduRegSelectedStream.stream, subject: null, chapter: null, practice: 1, mode: 'chapter' };
+      eduSaveLocalCache();
+
+      try {
+        await fetchWithTimeout(`${BIKAT_STUDENTS}/${currentUser.id}.json`, {
+          method: 'PATCH',
+          body: JSON.stringify(regPatch)
+        }, 12000);
+      } catch(err) {
+        eduQueueOfflineSync({ url: `${BIKAT_STUDENTS}/${currentUser.id}.json`, method: 'PATCH', body: regPatch });
+      }
+
+      const hero = document.getElementById('eduHeroBanner');
+      const stepBar = document.getElementById('eduStepBar');
+      if (hero) hero.style.display = 'block';
+      if (stepBar) stepBar.style.display = 'flex';
+      refreshPwaInstallUI();
+      eduRenderHero();
+      eduShowHomeDashboard();
+      notifyUser(`🎉 እንኳን ደስ አለዎት ${fullName}! በ ${displayLevel} በተሳካ ሁኔታ ተመዝግበዋል።`);
+    }
+
+    // =========================================================================
+    // NEW 4-CARD BIKAT HOME DASHBOARD (Chapters | Exams | Short Notes | Weekly)
+    // =========================================================================
+    function eduShowHomeDashboard() {
+      const hero = document.getElementById('eduHeroBanner');
+      const stepBar = document.getElementById('eduStepBar');
+      if (hero) hero.style.display = 'block';
+      if (stepBar) stepBar.style.display = 'flex';
+      refreshPwaInstallUI();
+      eduSetStepper(1);
+
       const parsed = eduParseLevelStream(myStudent?.education_level);
       if (!parsed) {
-        eduShowLevelPicker();
-      } else {
-        eduNav.level = parsed.level;
-        eduNav.stream = parsed.stream;
-        eduShowSubjects();
+        eduShowRegistrationScreen();
+        return;
       }
+      eduNav.level = parsed.level;
+      eduNav.stream = parsed.stream;
+      eduNav.subject = null;
+      eduNav.chapter = null;
+
+      const entries = eduGetCatalogEntries().filter(e =>
+        e.level === eduNav.level && eduStreamMatches(e.stream, eduNav.stream)
+      );
+      const chapSubCount = new Set(entries.filter(e => (e.cat || 'chapter') === 'chapter').map(e => e.subject)).size;
+      const examSubCount = new Set(entries.filter(e => e.cat === 'subject_exam').map(e => e.subject)).size;
+      const notesList = Object.values(bikatNotesCatalog || {}).filter(n =>
+        n.level === eduNav.level && eduStreamMatches(n.stream, eduNav.stream)
+      );
+      const weeklyCount = eduGetWeeklyExams(eduNav.level, eduNav.stream).length;
+
+      const stage = document.getElementById('eduQuizStage');
+      stage.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 style="font-size:0.96rem; font-weight:800; color:var(--text);">🎯 የሚፈልጉትን ክፍል ይምረጡ</h3>
+          <span style="font-size:0.72rem; font-weight:800; color:var(--edu-accent); background:var(--edu-bg); padding:4px 10px; border-radius:999px;">${escHtml(eduNav.level)} • ${escHtml(eduNav.stream)}</span>
+        </div>
+        <div class="bikat-home-grid">
+          <div class="bikat-home-card card-chap" onclick="eduOpenHomeCategory('chapter')">
+            <div class="bh-icon">📚</div>
+            <div class="bh-title">የምዕራፍ ጥያቄዎች</div>
+            <div class="bh-sub">ከየምዕራፉ የወጡ ልምምዶች</div>
+            <span class="bh-pill">${chapSubCount} ትምህርት</span>
+          </div>
+          <div class="bikat-home-card card-exam" onclick="eduOpenHomeCategory('subject_exam')">
+            <div class="bh-icon">📝</div>
+            <div class="bh-title">የፈተና ጥያቄዎች</div>
+            <div class="bh-sub">Mid & Final የፈተና ጥያቄዎች</div>
+            <span class="bh-pill">${examSubCount} ትምህርት</span>
+          </div>
+          <div class="bikat-home-card card-note" onclick="eduOpenHomeCategory('notes')">
+            <div class="bh-icon">📖</div>
+            <div class="bh-title">Short Notes</div>
+            <div class="bh-sub">Offline የሚነበቡ ማስታወሻዎች</div>
+            <span class="bh-pill">${notesList.length} ኖት</span>
+          </div>
+          <div class="bikat-home-card card-weekly" onclick="eduOpenHomeCategory('weekly_exam')">
+            <div class="bh-icon">🔥</div>
+            <div class="bh-title">ሳምንታዊ ፈተና</div>
+            <div class="bh-sub">በሰዓት የሚሰራ Weekly Exam</div>
+            <span class="bh-pill">${weeklyCount} ፈተና</span>
+          </div>
+        </div>`;
+    }
+
+    function eduOpenHomeCategory(categoryMode) {
+      eduNav.mode = categoryMode;
+      if (categoryMode === 'weekly_exam') {
+        eduSetStepper(2);
+        const stage = document.getElementById('eduQuizStage');
+        stage.innerHTML = `
+          <div class="edu-back-row">
+            <button class="btn-back-sm" onclick="eduShowHomeDashboard()">🔙 ዋና ገጽ</button>
+            <strong style="font-size:0.9rem; color:var(--danger);">🔥 ሳምንታዊ ፈተናዎች</strong>
+          </div>
+          ${eduBuildWeeklyExamsHtml(eduNav.level, eduNav.stream)}`;
+        return;
+      }
+      eduShowSubjectsForCategory(categoryMode);
+    }
+
+    function eduShowSubjectsForCategory(categoryMode) {
+      eduNav.mode = categoryMode || eduNav.mode || 'chapter';
+      eduSetStepper(2);
+      const stage = document.getElementById('eduQuizStage');
+      let subjects = [];
+
+      if (eduNav.mode === 'notes') {
+        const notesList = Object.values(bikatNotesCatalog || {}).filter(n =>
+          n.level === eduNav.level && eduStreamMatches(n.stream, eduNav.stream)
+        );
+        subjects = [...new Set(notesList.map(n => n.subject).filter(Boolean))];
+      } else {
+        const entries = eduGetCatalogEntries().filter(e =>
+          (e.cat || 'chapter') === eduNav.mode &&
+          e.level === eduNav.level &&
+          eduStreamMatches(e.stream, eduNav.stream)
+        );
+        subjects = [...new Set(entries.map(e => e.subject).filter(Boolean))];
+      }
+
+      const modeMeta = {
+        chapter:      { title: '📚 የምዕራፍ ጥያቄዎች', empty: 'ለክፍልዎ የምዕራፍ ጥያቄዎች ገና አልተጨመሩም።', color: 'var(--edu-accent)' },
+        subject_exam: { title: '📝 Mid & Final ፈተናዎች', empty: 'ለክፍልዎ Mid / Final ፈተናዎች ገና አልተጨመሩም።', color: 'var(--gold)' },
+        notes:        { title: '📖 Short Notes', empty: 'ለክፍልዎ Short Notes ገና አልተጨመሩም።', color: 'var(--secondary)' }
+      }[eduNav.mode] || { title: '📘 ትምህርቶች', empty: 'ምንም ይዘት አልተገኘም።', color: 'var(--edu-accent)' };
+
+      let html = `
+        <div class="edu-back-row">
+          <button class="btn-back-sm" onclick="eduShowHomeDashboard()">🔙 ዋና ገጽ</button>
+          <strong style="font-size:0.9rem; color:${modeMeta.color};">${modeMeta.title}</strong>
+        </div>`;
+
+      if (subjects.length === 0) {
+        html += `
+          <div class="section-card" style="text-align:center; padding:22px 14px;">
+            <p style="font-size:0.86rem; color:var(--gray); margin-bottom:12px;">⚠️ ${modeMeta.empty}</p>
+            <button class="btn-action btn-edu" onclick="eduShowHomeDashboard()">🔙 ወደ ዋናው ገጽ ተመለስ</button>
+          </div>`;
+      } else {
+        html += `<p style="font-size:0.8rem; color:var(--gray); margin-bottom:10px;">ትምህርት ይምረጡ (${escHtml(eduNav.level)} • ${escHtml(eduNav.stream)})👇</p>`;
+        subjects.forEach(sub => {
+          const fullSubUnlocked = eduHasFullSubjectAccess(sub);
+          const offKey = eduSafeKey(`${eduNav.level}__${eduNav.stream}__${sub}`);
+          const isSaved = Boolean(eduOfflineSubjectsMap[offKey]);
+          html += `<button class="edu-list-btn" style="padding:16px;" onclick="eduOpenSubjectInCurrentMode('${escAttr(sub)}')">
+            <span>📘 ${escHtml(sub)} ${isSaved ? '<small style="color:#059669; font-weight:800;">• 💾 Offline</small>' : ''}</span>
+            <span>${fullSubUnlocked ? '👑 ' : ''}➔</span>
+          </button>`;
+        });
+      }
+      stage.innerHTML = html;
+    }
+
+    function eduOpenSubjectInCurrentMode(subject) {
+      eduNav.subject = subject;
+      eduSetStepper(3);
+      if (eduNav.mode === 'subject_exam') {
+        eduShowSubjectExams(subject);
+      } else if (eduNav.mode === 'notes') {
+        eduShowSubjectNotes(subject);
+      } else {
+        eduShowSubjectChapters(subject);
+      }
+    }
+
+    function eduBuildSubjectOfflineStrip(subject) {
+      const offKey = eduSafeKey(`${eduNav.level}__${eduNav.stream}__${subject}`);
+      const offMeta = eduOfflineSubjectsMap[offKey];
+      if (offMeta) {
+        return `<div class="subject-offline-card" style="padding:11px 13px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div style="font-size:0.75rem; line-height:1.35;">
+              <strong style="color:#059669;">✅ Offline ስልክዎ ላይ ተቀምጧል</strong><br>
+              <span style="color:var(--gray);">${offMeta.savedQuestions || 0} ጥያቄ • ${offMeta.savedNotes || 0} ኖት</span>
+            </div>
+            <div style="display:flex; gap:5px; flex-shrink:0;">
+              <button type="button" class="btn-back-sm" style="background:var(--edu-bg); color:var(--edu-accent);" onclick="eduDownloadSubjectOffline('${escAttr(subject)}')">🔄</button>
+              <button type="button" class="btn-back-sm" style="background:rgba(239,68,68,0.12); color:var(--danger);" onclick="eduRemoveSubjectOffline('${escAttr(subject)}')">🗑</button>
+            </div>
+          </div>
+          <div id="eduSubOfflineProgress" style="display:none; margin-top:6px; font-size:0.73rem; color:var(--edu-accent); font-weight:700;"></div>
+        </div>`;
+      }
+      return `<div class="subject-offline-card" style="padding:11px 13px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div style="font-size:0.75rem; line-height:1.35;">
+            <strong style="color:var(--text);">📲 ${escHtml(subject)} Offline አውርድ</strong><br>
+            <span style="color:var(--gray);">የተከፈቱት ብቻ ስልክዎ ላይ ይቀመጣሉ</span>
+          </div>
+          <button type="button" id="eduSubOfflineBtn" class="btn-action btn-tg" style="width:auto; padding:7px 11px; font-size:0.72rem; flex-shrink:0;" onclick="eduDownloadSubjectOffline('${escAttr(subject)}')">⬇️ Save</button>
+        </div>
+        <div id="eduSubOfflineProgress" style="display:none; margin-top:6px; font-size:0.73rem; color:var(--edu-accent); font-weight:700;"></div>
+      </div>`;
     }
 
     function eduMakeExamKey(level, stream, title) {
@@ -4469,6 +5042,10 @@
     }
 
     function eduStepClick(stepNum) {
+      if (!eduIsStudentRegistered()) {
+        eduShowRegistrationScreen();
+        return;
+      }
       if (eduActiveQuiz) {
         if (eduActiveQuiz.mode === 'weekly_exam') {
           notifyUser("⚠️ ሳምንታዊ ፈተና ላይ ስለሆኑ መጀመሪያ ፈተናውን ያጠናቅቁ (Submit Exam)!");
@@ -4480,37 +5057,21 @@
         eduCheckPausedQuiz();
       }
 
-      if (!eduNav.level) {
-        const parsed = eduParseLevelStream(myStudent?.education_level);
-        if (parsed) {
-          eduNav.level = parsed.level;
-          eduNav.stream = parsed.stream;
-        }
-      }
-
       if (stepNum === 1) {
-        eduShowLevelPicker();
+        eduShowHomeDashboard();
         return;
       }
-
       if (stepNum === 2) {
-        if (!eduNav.level) {
-          notifyUser("First select your Stream (Remedial or Freshman) 👇");
-          eduShowLevelPicker();
-          return;
+        if (eduNav.mode === 'weekly_exam') {
+          eduOpenHomeCategory('weekly_exam');
+        } else {
+          eduShowSubjectsForCategory(eduNav.mode || 'chapter');
         }
-        eduShowSubjects();
         return;
       }
-
       if (stepNum === 3) {
-        if (!eduNav.level) {
-          notifyUser("Step 1: Select your Stream first 👇");
-          eduShowLevelPicker();
-          return;
-        }
         if (eduNav.subject) {
-          eduSelectSubject(eduNav.subject);
+          eduOpenSubjectInCurrentMode(eduNav.subject);
           return;
         }
         try {
@@ -4520,8 +5081,7 @@
             return;
           }
         } catch(e) {}
-        notifyUser("Step 2: Choose a Subject first to open its Quizzes & Exams 👇");
-        eduShowSubjects();
+        eduShowSubjectsForCategory(eduNav.mode || 'chapter');
       }
     }
 
@@ -4572,36 +5132,7 @@
     }
 
     function eduShowSubjects() {
-      eduSetStepper(2);
-      const stage = document.getElementById('eduQuizStage');
-      const entries = eduGetCatalogEntries().filter(e => {
-        if (e.cat === 'weekly_exam') return false;
-        if (e.level !== eduNav.level) return false;
-        if (!eduStreamMatches(e.stream, eduNav.stream)) return false;
-        return true;
-      });
-      const subjects = [...new Set(entries.map(e => e.subject))];
-      const title = `${eduNav.level} - ${eduNav.stream}`;
-      const weeklyExams = eduGetWeeklyExams(eduNav.level, eduNav.stream);
-
-      let html = '';
-      if (subjects.length === 0) {
-        html = `
-          <div class="section-card" style="text-align:center;">
-            <p style="font-size:0.85rem; color:var(--gray); margin-bottom:12px;">⚠️ ለ <b>${escHtml(title)}</b> እስካሁን ጥያቄ አልገባም።</p>
-            <button class="btn-action btn-edu" onclick="eduShowLevelPicker()">🔄 Select Another Stream</button>
-          </div>`;
-      } else {
-        html = `<h3 style="font-size:0.95rem; margin-bottom:10px;">📘 የትምህርት ዓይነት ይምረጡ (${escHtml(title)})</h3>`;
-        subjects.forEach(sub => {
-          const fullSubUnlocked = eduHasFullSubjectAccess(sub);
-          html += `<button class="edu-list-btn" onclick="eduSelectSubject('${escAttr(sub)}')"><span>📘 ${escHtml(sub)}</span><span>${fullSubUnlocked ? '👑 ' : ''}➔</span></button>`;
-        });
-      }
-      if (weeklyExams.length > 0) {
-        html += eduBuildWeeklyExamsHtml(eduNav.level, eduNav.stream);
-      }
-      stage.innerHTML = html;
+      eduShowHomeDashboard();
     }
 
     function eduGetSubjectNotesEntries(level, stream, subject) {
@@ -4792,7 +5323,7 @@
 • ${savedQuestions} ጥያቄዎች
 • ${savedNotes} Short Notes${lockedSkipped ? `
 • 🔒 ${lockedSkipped} የተቆለፉ ምዕራፎች/ኖቶች ቁልፍ ሆነው ቀርተዋል` : ''}`);
-        eduSelectSubject(subject);
+        eduOpenSubjectInCurrentMode(subject);
       } catch(e) {
         notifyUser("⚠️ በማውረድ ላይ ችግር ተፈጥሯል፣ ኔትወርክዎን ቼክ አድርገው እንደገና ይሞክሩ።");
         if (btn) btn.disabled = false;
@@ -4814,7 +5345,7 @@
       delete eduOfflineSubjectsMap[offKey];
       eduSaveLocalCache();
       notifyUser(`🗑 የ ${subject} Offline ዳታ ከስልክዎ ጠፍቷል።`);
-      eduSelectSubject(subject);
+      eduOpenSubjectInCurrentMode(subject);
     }
 
     // =========================================================================
@@ -4900,9 +5431,10 @@
 
       let html = `
         <div class="edu-back-row">
-          <button class="btn-back-sm" onclick="eduSelectSubject('${escAttr(subject)}')">🔙 Back</button>
+          <button class="btn-back-sm" onclick="eduShowSubjectsForCategory('notes')">🔙 ትምህርቶች</button>
           <strong style="font-size:0.9rem; color:var(--secondary);">📖 ${escHtml(subject)} • Short Notes</strong>
-        </div>`;
+        </div>
+        ${eduBuildSubjectOfflineStrip(subject)}`;
 
       if (notes.length === 0) {
         html += `<div class="section-card" style="text-align:center;">
@@ -5106,9 +5638,10 @@
 
       let html = `
         <div class="edu-back-row">
-          <button class="btn-back-sm" onclick="eduSelectSubject('${escAttr(subject)}')">🔙 Back</button>
-          <strong style="font-size:0.9rem; color:var(--edu-accent);">📚 ${escHtml(subject)} • Questions</strong>
-        </div>`;
+          <button class="btn-back-sm" onclick="eduShowSubjectsForCategory('chapter')">🔙 ትምህርቶች</button>
+          <strong style="font-size:0.9rem; color:var(--edu-accent);">📚 ${escHtml(subject)} • ምዕራፎች</strong>
+        </div>
+        ${eduBuildSubjectOfflineStrip(subject)}`;
 
       if (chapters.length === 0) {
         html += `<div class="section-card" style="text-align:center;"><p style="font-size:0.84rem; color:var(--gray);">ለዚህ ትምህርት እስካሁን የምዕራፍ ጥያቄ አልገባም።</p></div>`;
@@ -5145,9 +5678,10 @@
 
       let html = `
         <div class="edu-back-row">
-          <button class="btn-back-sm" onclick="eduSelectSubject('${escAttr(subject)}')">🔙 Back</button>
-          <strong style="font-size:0.9rem; color:var(--gold);">📝 ${escHtml(subject)} • Exams</strong>
-        </div>`;
+          <button class="btn-back-sm" onclick="eduShowSubjectsForCategory('subject_exam')">🔙 ትምህርቶች</button>
+          <strong style="font-size:0.9rem; color:var(--gold);">📝 ${escHtml(subject)} • ፈተናዎች</strong>
+        </div>
+        ${eduBuildSubjectOfflineStrip(subject)}`;
 
       if (exams.length === 0) {
         html += `<div class="section-card" style="text-align:center;"><p style="font-size:0.84rem; color:var(--gray);">ለዚህ ትምህርት እስካሁን Mid / Final ፈተና አልገባም።</p></div>`;
@@ -6602,6 +7136,19 @@
           ✅ <b>በትክክል የተመለሱ:</b> ${ansCount} ጥያቄ<br>
           🏆 <b>አጠቃላይ ነጥብ:</b> ${myStudent.total_points || 0} <small style="color:var(--gray);">${remPtsTxt}</small><br>
           👥 <b>የጋበዟቸው:</b> ${myStudent.invited_count || 0} <small style="color:var(--gray);">(ለቀጣይ ነፃ Subject: ${remInv} ቀሪ)</small>
+        </div>
+        <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+          ${(myStudent.pending_stream_request && myStudent.pending_stream_request.status === 'pending')
+            ? `<div style="background:var(--gold-bg); border:1px solid var(--gold); border-radius:12px; padding:10px 12px; font-size:0.78rem; color:var(--gold); font-weight:700; margin-bottom:8px;">
+                ⏳ የክፍል መቀየሪያ ጥያቄዎ (ወደ <b>${escHtml(myStudent.pending_stream_request.requested_level)}</b>) በአድሚን ፍቃድ ላይ ነው...
+              </div>`
+            : ''}
+          <button type="button" class="btn-action" style="background:var(--edu-bg); color:var(--edu-accent); border:1.5px solid rgba(79,70,229,0.28); padding:11px;" onclick="eduOpenStreamPopup('${Number(currentUser.id) === ADMIN_ID ? 'admin_test' : 'change_request'}')">
+            🔄 ክፍል ለመቀየር ጠይቅ (Request Stream Change)
+          </button>
+          <p style="font-size:0.7rem; color:var(--gray); text-align:center; margin-top:5px;">
+            ℹ️ የትምህርት ክፍል መቀየር የሚቻለው በአድሚን ፍቃድ ብቻ ነው።
+          </p>
         </div>`;
 
       if (analyticsBox) {
@@ -7258,6 +7805,7 @@
 
       eduRenderAdminStudentsList();
       eduRenderAdminNotesList();
+      eduRenderAdminStreamRequests();
 
       // Student Feedbacks list (next to Students tab)
       const fbArr = Object.values(bikatFeedbacks || {}).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
@@ -7549,6 +8097,77 @@
           : `🔴 "${title}" ቆሟል።`);
         eduRenderAdmin();
       } catch(e) { notifyUser("ስህተት ተፈጥሯል!"); }
+    }
+
+    function eduRenderAdminStreamRequests() {
+      const box = document.getElementById('eduAdminStreamReqList');
+      const tabBtn = document.getElementById('eaStreamReqTabBtn');
+      const allReqs = Object.values(bikatStreamRequests || {}).sort((a, b) => (b.created_at || '').localeCompare(a.created_at || ''));
+      const pendingCount = allReqs.filter(r => r && r.status === 'pending').length;
+      if (tabBtn) tabBtn.innerText = pendingCount > 0 ? `🔄 Requests (${pendingCount})` : '🔄 Requests';
+      if (!box) return;
+      if (allReqs.length === 0) {
+        box.innerHTML = '<p style="font-size:0.8rem; color:var(--gray); text-align:center; padding:12px;">እስካሁን የክፍል መቀየሪያ ጥያቄ የለም።</p>';
+        return;
+      }
+      box.innerHTML = allReqs.map(r => {
+        const stCol = r.status === 'approved' ? '#16A34A' : (r.status === 'rejected' ? 'var(--danger)' : 'var(--gold)');
+        const stLbl = r.status === 'approved' ? '✅ ጸድቋል' : (r.status === 'rejected' ? '❌ ውድቅ ሆኗል' : '⏳ በመጠባበቅ ላይ');
+        return `
+          <div style="background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:11px 12px; margin-bottom:8px; font-size:0.8rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <b>👤 ${escHtml(r.full_name || 'ተማሪ')} <small style="color:var(--edu-accent);">${r.username ? '@' + escHtml(r.username) : ''}</small></b>
+              <span style="font-size:0.7rem; font-weight:800; color:${stCol};">${stLbl}</span>
+            </div>
+            <div style="font-size:0.78rem; margin-bottom:8px; color:var(--text);">
+              📚 <b>${escHtml(r.current_level || '-')}</b> ➔ <b style="color:var(--edu-accent);">${escHtml(r.requested_level || '-')}</b>
+            </div>
+            <div style="display:flex; gap:6px;">
+              ${r.status === 'pending' ? `
+                <button class="btn-action btn-tg" style="flex:1; padding:6px; font-size:0.74rem;" onclick="eduAdminHandleStreamRequest('${escAttr(r.user_id)}', 'approved')">✅ Approve</button>
+                <button class="btn-action" style="flex:1; padding:6px; font-size:0.74rem; background:var(--danger); color:white;" onclick="eduAdminHandleStreamRequest('${escAttr(r.user_id)}', 'rejected')">❌ Reject</button>
+              ` : ''}
+              <button class="btn-action btn-call" style="flex:1; padding:6px; font-size:0.74rem;" onclick="contactDirect('${escAttr(r.username)}', 'ሰላም ${escAttr(r.full_name || 'ተማሪ')}! ስለ BIKAT የክፍል መቀየሪያ ጥያቄዎ ነው።', '${escAttr(r.user_id)}')">💬 Chat</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    async function eduAdminHandleStreamRequest(uid, decision) {
+      const req = bikatStreamRequests[uid];
+      if (!req) return;
+      try {
+        await fetchWithTimeout(`${BIKAT_STREAM_REQUESTS}/${uid}.json`, {
+          method: 'PATCH',
+          body: JSON.stringify({ status: decision, resolved_at: new Date().toISOString() })
+        }, 12000);
+        bikatStreamRequests[uid].status = decision;
+
+        if (decision === 'approved') {
+          await fetchWithTimeout(`${BIKAT_STUDENTS}/${uid}.json`, {
+            method: 'PATCH',
+            body: JSON.stringify({
+              education_level: req.requested_level,
+              pending_stream_request: null
+            })
+          }, 12000);
+          if (bikatStudents[uid]) {
+            bikatStudents[uid].education_level = req.requested_level;
+            bikatStudents[uid].pending_stream_request = null;
+          }
+          notifyUser(`✅ የ ${req.full_name} ክፍል ወደ ${req.requested_level} ተቀይሯል!`);
+        } else {
+          await fetchWithTimeout(`${BIKAT_STUDENTS}/${uid}.json`, {
+            method: 'PATCH',
+            body: JSON.stringify({ pending_stream_request: null })
+          }, 12000);
+          if (bikatStudents[uid]) bikatStudents[uid].pending_stream_request = null;
+          notifyUser(`❌ የ ${req.full_name} ጥያቄ ውድቅ ተደርጓል።`);
+        }
+        eduRenderAdmin();
+      } catch(e) {
+        notifyUser("ስህተት ተፈጥሯል፣ እንደገና ይሞክሩ!");
+      }
     }
 
     async function eduAdminToggleVip(uid, newVal) {
