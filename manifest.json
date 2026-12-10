@@ -1,7 +1,7 @@
 {
-  "name": "Wolkite Digital Hub",
-  "short_name": "Wolkite Hub",
-  "description": "Wolkite Shop & BIKAT Offline Education",
+  "name": "Wolkite Shop — Local Marketplace",
+  "short_name": "Wolkite Shop",
+  "description": "Commission-based trusted local marketplace for Wolkite University & Wolkite Town.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
